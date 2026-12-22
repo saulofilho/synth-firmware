@@ -1,0 +1,206 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 413.0' width='340' height='413.0' font-family='Helvetica Neue, Helvetica, Arial, sans-serif' font-size='10' fill='#111'>
+<text x='222.0' y='10.0' font-size='8.5' text-anchor='middle' font-weight='bold' fill='#111' >linter</text>
+<text x='222.0' y='20.0' font-size='8.5' text-anchor='middle' font-weight='bold' fill='#111' ></text>
+<text x='268.0' y='10.0' font-size='8.5' text-anchor='middle' font-weight='bold' fill='#111' >build</text>
+<text x='268.0' y='20.0' font-size='8.5' text-anchor='middle' font-weight='bold' fill='#111' ></text>
+<text x='314.0' y='10.0' font-size='8.5' text-anchor='middle' font-weight='bold' fill='#111' >build</text>
+<text x='314.0' y='20.0' font-size='8.5' text-anchor='middle' font-weight='bold' fill='#111' >+ FPU</text>
+<text x='4.0' y='38.0' font-size='9' text-anchor='start' font-weight='bold' fill='#24346b' >Floating point</text>
+<line x1='4.00' y1='41.50' x2='336.00' y2='41.50' stroke='#bbb' stroke-width='0.5'/>
+<text x='4.0' y='53.5' font-size='8' text-anchor='start' font-weight='normal' fill='#777' >F1</text>
+<text x='26.0' y='53.5' font-size='8.5' text-anchor='start' font-weight='normal' fill='#111' >product of two floats</text>
+<rect x='203.00' y='45.00' width='38.00' height='11.00' rx='0' fill='#cbb2e2' stroke='#aaa' stroke-width='0.4'/>
+<text x='222.0' y='53.5' font-size='8' text-anchor='middle' font-weight='normal' fill='#111' >flags</text>
+<rect x='247.00' y='45.00' width='42.00' height='11.00' rx='0' fill='#b8431f' stroke='#aaa' stroke-width='0.4'/>
+<text x='268.0' y='53.5' font-size='8' text-anchor='middle' font-weight='normal' fill='#fff' >rejects</text>
+<rect x='293.00' y='45.00' width='42.00' height='11.00' rx='0' fill='#fff' stroke='#aaa' stroke-width='0.4'/>
+<text x='314.0' y='53.5' font-size='8' text-anchor='middle' font-weight='normal' fill='#111' >accepts</text>
+<text x='4.0' y='67.0' font-size='8' text-anchor='start' font-weight='normal' fill='#777' >F2</text>
+<text x='26.0' y='67.0' font-size='8.5' text-anchor='start' font-weight='normal' fill='#111' >product of two doubles</text>
+<rect x='203.00' y='58.50' width='38.00' height='11.00' rx='0' fill='#cbb2e2' stroke='#aaa' stroke-width='0.4'/>
+<text x='222.0' y='67.0' font-size='8' text-anchor='middle' font-weight='normal' fill='#111' >flags</text>
+<rect x='247.00' y='58.50' width='42.00' height='11.00' rx='0' fill='#b8431f' stroke='#aaa' stroke-width='0.4'/>
+<text x='268.0' y='67.0' font-size='8' text-anchor='middle' font-weight='normal' fill='#fff' >rejects</text>
+<rect x='293.00' y='58.50' width='42.00' height='11.00' rx='0' fill='#b8431f' stroke='#aaa' stroke-width='0.4'/>
+<text x='314.0' y='67.0' font-size='8' text-anchor='middle' font-weight='normal' fill='#fff' >rejects</text>
+<text x='4.0' y='80.5' font-size='8' text-anchor='start' font-weight='normal' fill='#777' >F3</text>
+<text x='26.0' y='80.5' font-size='8.5' text-anchor='start' font-weight='normal' fill='#111' >float literal, no type named</text>
+<rect x='203.00' y='72.00' width='38.00' height='11.00' rx='0' fill='#fff' stroke='#aaa' stroke-width='0.4'/>
+<text x='222.0' y='80.5' font-size='8' text-anchor='middle' font-weight='normal' fill='#111' >silent</text>
+<rect x='247.00' y='72.00' width='42.00' height='11.00' rx='0' fill='#b8431f' stroke='#aaa' stroke-width='0.4'/>
+<text x='268.0' y='80.5' font-size='8' text-anchor='middle' font-weight='normal' fill='#fff' >rejects</text>
+<rect x='293.00' y='72.00' width='42.00' height='11.00' rx='0' fill='#fff' stroke='#aaa' stroke-width='0.4'/>
+<text x='314.0' y='80.5' font-size='8' text-anchor='middle' font-weight='normal' fill='#111' >accepts</text>
+<text x='4.0' y='94.0' font-size='8' text-anchor='start' font-weight='normal' fill='#777' >F4</text>
+<text x='26.0' y='94.0' font-size='8.5' text-anchor='start' font-weight='normal' fill='#111' >double folded to a constant</text>
+<rect x='203.00' y='85.50' width='38.00' height='11.00' rx='0' fill='#cbb2e2' stroke='#aaa' stroke-width='0.4'/>
+<text x='222.0' y='94.0' font-size='8' text-anchor='middle' font-weight='normal' fill='#111' >flags</text>
+<rect x='247.00' y='85.50' width='42.00' height='11.00' rx='0' fill='#fff' stroke='#aaa' stroke-width='0.4'/>
+<text x='268.0' y='94.0' font-size='8' text-anchor='middle' font-weight='normal' fill='#111' >accepts</text>
+<rect x='293.00' y='85.50' width='42.00' height='11.00' rx='0' fill='#fff' stroke='#aaa' stroke-width='0.4'/>
+<text x='314.0' y='94.0' font-size='8' text-anchor='middle' font-weight='normal' fill='#111' >accepts</text>
+<text x='4.0' y='107.5' font-size='8' text-anchor='start' font-weight='normal' fill='#777' >F5</text>
+<text x='26.0' y='107.5' font-size='8.5' text-anchor='start' font-weight='normal' fill='#111' >literal folded, no type named</text>
+<rect x='203.00' y='99.00' width='38.00' height='11.00' rx='0' fill='#fff' stroke='#aaa' stroke-width='0.4'/>
+<text x='222.0' y='107.5' font-size='8' text-anchor='middle' font-weight='normal' fill='#111' >silent</text>
+<rect x='247.00' y='99.00' width='42.00' height='11.00' rx='0' fill='#fff' stroke='#aaa' stroke-width='0.4'/>
+<text x='268.0' y='107.5' font-size='8' text-anchor='middle' font-weight='normal' fill='#111' >accepts</text>
+<rect x='293.00' y='99.00' width='42.00' height='11.00' rx='0' fill='#fff' stroke='#aaa' stroke-width='0.4'/>
+<text x='314.0' y='107.5' font-size='8' text-anchor='middle' font-weight='normal' fill='#111' >accepts</text>
+<text x='4.0' y='121.0' font-size='8' text-anchor='start' font-weight='normal' fill='#777' >F6</text>
+<text x='26.0' y='121.0' font-size='8.5' text-anchor='start' font-weight='normal' fill='#111' >float between two comments</text>
+<rect x='203.00' y='112.50' width='38.00' height='11.00' rx='0' fill='#fff' stroke='#aaa' stroke-width='0.4'/>
+<text x='222.0' y='121.0' font-size='8' text-anchor='middle' font-weight='normal' fill='#111' >silent</text>
+<rect x='247.00' y='112.50' width='42.00' height='11.00' rx='0' fill='#b8431f' stroke='#aaa' stroke-width='0.4'/>
+<text x='268.0' y='121.0' font-size='8' text-anchor='middle' font-weight='normal' fill='#fff' >rejects</text>
+<rect x='293.00' y='112.50' width='42.00' height='11.00' rx='0' fill='#fff' stroke='#aaa' stroke-width='0.4'/>
+<text x='314.0' y='121.0' font-size='8' text-anchor='middle' font-weight='normal' fill='#111' >accepts</text>
+<text x='4.0' y='134.5' font-size='8' text-anchor='start' font-weight='normal' fill='#777' >F7</text>
+<text x='26.0' y='134.5' font-size='8.5' text-anchor='start' font-weight='normal' fill='#111' >the word in a string</text>
+<rect x='203.00' y='126.00' width='38.00' height='11.00' rx='0' fill='#cbb2e2' stroke='#aaa' stroke-width='0.4'/>
+<text x='222.0' y='134.5' font-size='8' text-anchor='middle' font-weight='normal' fill='#111' >flags</text>
+<rect x='247.00' y='126.00' width='42.00' height='11.00' rx='0' fill='#fff' stroke='#aaa' stroke-width='0.4'/>
+<text x='268.0' y='134.5' font-size='8' text-anchor='middle' font-weight='normal' fill='#111' >accepts</text>
+<rect x='293.00' y='126.00' width='42.00' height='11.00' rx='0' fill='#fff' stroke='#aaa' stroke-width='0.4'/>
+<text x='314.0' y='134.5' font-size='8' text-anchor='middle' font-weight='normal' fill='#111' >accepts</text>
+<text x='4.0' y='148.0' font-size='8' text-anchor='start' font-weight='normal' fill='#777' >F8</text>
+<text x='26.0' y='148.0' font-size='8.5' text-anchor='start' font-weight='normal' fill='#111' >the word in a block comment</text>
+<rect x='203.00' y='139.50' width='38.00' height='11.00' rx='0' fill='#cbb2e2' stroke='#aaa' stroke-width='0.4'/>
+<text x='222.0' y='148.0' font-size='8' text-anchor='middle' font-weight='normal' fill='#111' >flags</text>
+<rect x='247.00' y='139.50' width='42.00' height='11.00' rx='0' fill='#fff' stroke='#aaa' stroke-width='0.4'/>
+<text x='268.0' y='148.0' font-size='8' text-anchor='middle' font-weight='normal' fill='#111' >accepts</text>
+<rect x='293.00' y='139.50' width='42.00' height='11.00' rx='0' fill='#fff' stroke='#aaa' stroke-width='0.4'/>
+<text x='314.0' y='148.0' font-size='8' text-anchor='middle' font-weight='normal' fill='#111' >accepts</text>
+<text x='4.0' y='165.0' font-size='9' text-anchor='start' font-weight='bold' fill='#24346b' >64-bit division</text>
+<line x1='4.00' y1='168.50' x2='336.00' y2='168.50' stroke='#bbb' stroke-width='0.5'/>
+<text x='4.0' y='180.5' font-size='8' text-anchor='start' font-weight='normal' fill='#777' >D1</text>
+<text x='26.0' y='180.5' font-size='8.5' text-anchor='start' font-weight='normal' fill='#111' >u64 / u32</text>
+<rect x='203.00' y='172.00' width='38.00' height='11.00' rx='0' fill='#cbb2e2' stroke='#aaa' stroke-width='0.4'/>
+<text x='222.0' y='180.5' font-size='8' text-anchor='middle' font-weight='normal' fill='#111' >flags</text>
+<rect x='247.00' y='172.00' width='42.00' height='11.00' rx='0' fill='#fff' stroke='#aaa' stroke-width='0.4'/>
+<text x='268.0' y='180.5' font-size='8' text-anchor='middle' font-weight='normal' fill='#111' >accepts</text>
+<rect x='293.00' y='172.00' width='42.00' height='11.00' rx='0' fill='#fff' stroke='#aaa' stroke-width='0.4'/>
+<text x='314.0' y='180.5' font-size='8' text-anchor='middle' font-weight='normal' fill='#111' >accepts</text>
+<text x='4.0' y='194.0' font-size='8' text-anchor='start' font-weight='normal' fill='#777' >D2</text>
+<text x='26.0' y='194.0' font-size='8.5' text-anchor='start' font-weight='normal' fill='#111' >s64 / s32</text>
+<rect x='203.00' y='185.50' width='38.00' height='11.00' rx='0' fill='#cbb2e2' stroke='#aaa' stroke-width='0.4'/>
+<text x='222.0' y='194.0' font-size='8' text-anchor='middle' font-weight='normal' fill='#111' >flags</text>
+<rect x='247.00' y='185.50' width='42.00' height='11.00' rx='0' fill='#fff' stroke='#aaa' stroke-width='0.4'/>
+<text x='268.0' y='194.0' font-size='8' text-anchor='middle' font-weight='normal' fill='#111' >accepts</text>
+<rect x='293.00' y='185.50' width='42.00' height='11.00' rx='0' fill='#fff' stroke='#aaa' stroke-width='0.4'/>
+<text x='314.0' y='194.0' font-size='8' text-anchor='middle' font-weight='normal' fill='#111' >accepts</text>
+<text x='4.0' y='207.5' font-size='8' text-anchor='start' font-weight='normal' fill='#777' >D3</text>
+<text x='26.0' y='207.5' font-size='8.5' text-anchor='start' font-weight='normal' fill='#111' >u64 % u32</text>
+<rect x='203.00' y='199.00' width='38.00' height='11.00' rx='0' fill='#cbb2e2' stroke='#aaa' stroke-width='0.4'/>
+<text x='222.0' y='207.5' font-size='8' text-anchor='middle' font-weight='normal' fill='#111' >flags</text>
+<rect x='247.00' y='199.00' width='42.00' height='11.00' rx='0' fill='#fff' stroke='#aaa' stroke-width='0.4'/>
+<text x='268.0' y='207.5' font-size='8' text-anchor='middle' font-weight='normal' fill='#111' >accepts</text>
+<rect x='293.00' y='199.00' width='42.00' height='11.00' rx='0' fill='#fff' stroke='#aaa' stroke-width='0.4'/>
+<text x='314.0' y='207.5' font-size='8' text-anchor='middle' font-weight='normal' fill='#111' >accepts</text>
+<text x='4.0' y='221.0' font-size='8' text-anchor='start' font-weight='normal' fill='#777' >D4</text>
+<text x='26.0' y='221.0' font-size='8.5' text-anchor='start' font-weight='normal' fill='#111' >s64 / constant 12</text>
+<rect x='203.00' y='212.50' width='38.00' height='11.00' rx='0' fill='#cbb2e2' stroke='#aaa' stroke-width='0.4'/>
+<text x='222.0' y='221.0' font-size='8' text-anchor='middle' font-weight='normal' fill='#111' >flags</text>
+<rect x='247.00' y='212.50' width='42.00' height='11.00' rx='0' fill='#fff' stroke='#aaa' stroke-width='0.4'/>
+<text x='268.0' y='221.0' font-size='8' text-anchor='middle' font-weight='normal' fill='#111' >accepts</text>
+<rect x='293.00' y='212.50' width='42.00' height='11.00' rx='0' fill='#fff' stroke='#aaa' stroke-width='0.4'/>
+<text x='314.0' y='221.0' font-size='8' text-anchor='middle' font-weight='normal' fill='#111' >accepts</text>
+<text x='4.0' y='234.5' font-size='8' text-anchor='start' font-weight='normal' fill='#777' >D5</text>
+<text x='26.0' y='234.5' font-size='8.5' text-anchor='start' font-weight='normal' fill='#111' >u64 / u64</text>
+<rect x='203.00' y='226.00' width='38.00' height='11.00' rx='0' fill='#cbb2e2' stroke='#aaa' stroke-width='0.4'/>
+<text x='222.0' y='234.5' font-size='8' text-anchor='middle' font-weight='normal' fill='#111' >flags</text>
+<rect x='247.00' y='226.00' width='42.00' height='11.00' rx='0' fill='#b8431f' stroke='#aaa' stroke-width='0.4'/>
+<text x='268.0' y='234.5' font-size='8' text-anchor='middle' font-weight='normal' fill='#fff' >rejects</text>
+<rect x='293.00' y='226.00' width='42.00' height='11.00' rx='0' fill='#b8431f' stroke='#aaa' stroke-width='0.4'/>
+<text x='314.0' y='234.5' font-size='8' text-anchor='middle' font-weight='normal' fill='#fff' >rejects</text>
+<text x='4.0' y='248.0' font-size='8' text-anchor='start' font-weight='normal' fill='#777' >D6</text>
+<text x='26.0' y='248.0' font-size='8.5' text-anchor='start' font-weight='normal' fill='#111' >s64 / s64</text>
+<rect x='203.00' y='239.50' width='38.00' height='11.00' rx='0' fill='#cbb2e2' stroke='#aaa' stroke-width='0.4'/>
+<text x='222.0' y='248.0' font-size='8' text-anchor='middle' font-weight='normal' fill='#111' >flags</text>
+<rect x='247.00' y='239.50' width='42.00' height='11.00' rx='0' fill='#b8431f' stroke='#aaa' stroke-width='0.4'/>
+<text x='268.0' y='248.0' font-size='8' text-anchor='middle' font-weight='normal' fill='#fff' >rejects</text>
+<rect x='293.00' y='239.50' width='42.00' height='11.00' rx='0' fill='#b8431f' stroke='#aaa' stroke-width='0.4'/>
+<text x='314.0' y='248.0' font-size='8' text-anchor='middle' font-weight='normal' fill='#fff' >rejects</text>
+<text x='4.0' y='261.5' font-size='8' text-anchor='start' font-weight='normal' fill='#777' >D7</text>
+<text x='26.0' y='261.5' font-size='8.5' text-anchor='start' font-weight='normal' fill='#111' >u64 % u64</text>
+<rect x='203.00' y='253.00' width='38.00' height='11.00' rx='0' fill='#cbb2e2' stroke='#aaa' stroke-width='0.4'/>
+<text x='222.0' y='261.5' font-size='8' text-anchor='middle' font-weight='normal' fill='#111' >flags</text>
+<rect x='247.00' y='253.00' width='42.00' height='11.00' rx='0' fill='#b8431f' stroke='#aaa' stroke-width='0.4'/>
+<text x='268.0' y='261.5' font-size='8' text-anchor='middle' font-weight='normal' fill='#fff' >rejects</text>
+<rect x='293.00' y='253.00' width='42.00' height='11.00' rx='0' fill='#b8431f' stroke='#aaa' stroke-width='0.4'/>
+<text x='314.0' y='261.5' font-size='8' text-anchor='middle' font-weight='normal' fill='#fff' >rejects</text>
+<text x='4.0' y='275.0' font-size='8' text-anchor='start' font-weight='normal' fill='#777' >D8</text>
+<text x='26.0' y='275.0' font-size='8.5' text-anchor='start' font-weight='normal' fill='#111' >u64 / u64, types on other lines</text>
+<rect x='203.00' y='266.50' width='38.00' height='11.00' rx='0' fill='#fff' stroke='#aaa' stroke-width='0.4'/>
+<text x='222.0' y='275.0' font-size='8' text-anchor='middle' font-weight='normal' fill='#111' >silent</text>
+<rect x='247.00' y='266.50' width='42.00' height='11.00' rx='0' fill='#b8431f' stroke='#aaa' stroke-width='0.4'/>
+<text x='268.0' y='275.0' font-size='8' text-anchor='middle' font-weight='normal' fill='#fff' >rejects</text>
+<rect x='293.00' y='266.50' width='42.00' height='11.00' rx='0' fill='#b8431f' stroke='#aaa' stroke-width='0.4'/>
+<text x='314.0' y='275.0' font-size='8' text-anchor='middle' font-weight='normal' fill='#fff' >rejects</text>
+<text x='4.0' y='288.5' font-size='8' text-anchor='start' font-weight='normal' fill='#777' >D9</text>
+<text x='26.0' y='288.5' font-size='8.5' text-anchor='start' font-weight='normal' fill='#111' >u64 /= u64, types on other lines</text>
+<rect x='203.00' y='280.00' width='38.00' height='11.00' rx='0' fill='#fff' stroke='#aaa' stroke-width='0.4'/>
+<text x='222.0' y='288.5' font-size='8' text-anchor='middle' font-weight='normal' fill='#111' >silent</text>
+<rect x='247.00' y='280.00' width='42.00' height='11.00' rx='0' fill='#b8431f' stroke='#aaa' stroke-width='0.4'/>
+<text x='268.0' y='288.5' font-size='8' text-anchor='middle' font-weight='normal' fill='#fff' >rejects</text>
+<rect x='293.00' y='280.00' width='42.00' height='11.00' rx='0' fill='#b8431f' stroke='#aaa' stroke-width='0.4'/>
+<text x='314.0' y='288.5' font-size='8' text-anchor='middle' font-weight='normal' fill='#fff' >rejects</text>
+<text x='4.0' y='302.0' font-size='8' text-anchor='start' font-weight='normal' fill='#777' >D10</text>
+<text x='26.0' y='302.0' font-size='8.5' text-anchor='start' font-weight='normal' fill='#111' >64-bit product, 32-bit divide</text>
+<rect x='203.00' y='293.50' width='38.00' height='11.00' rx='0' fill='#cbb2e2' stroke='#aaa' stroke-width='0.4'/>
+<text x='222.0' y='302.0' font-size='8' text-anchor='middle' font-weight='normal' fill='#111' >flags</text>
+<rect x='247.00' y='293.50' width='42.00' height='11.00' rx='0' fill='#fff' stroke='#aaa' stroke-width='0.4'/>
+<text x='268.0' y='302.0' font-size='8' text-anchor='middle' font-weight='normal' fill='#111' >accepts</text>
+<rect x='293.00' y='293.50' width='42.00' height='11.00' rx='0' fill='#fff' stroke='#aaa' stroke-width='0.4'/>
+<text x='314.0' y='302.0' font-size='8' text-anchor='middle' font-weight='normal' fill='#111' >accepts</text>
+<text x='4.0' y='319.0' font-size='9' text-anchor='start' font-weight='bold' fill='#24346b' >ROM-range constants</text>
+<line x1='4.00' y1='322.50' x2='336.00' y2='322.50' stroke='#bbb' stroke-width='0.5'/>
+<text x='4.0' y='334.5' font-size='8' text-anchor='start' font-weight='normal' fill='#777' >R1</text>
+<text x='26.0' y='334.5' font-size='8.5' text-anchor='start' font-weight='normal' fill='#111' >0xFFC00080</text>
+<rect x='203.00' y='326.00' width='38.00' height='11.00' rx='0' fill='#cbb2e2' stroke='#aaa' stroke-width='0.4'/>
+<text x='222.0' y='334.5' font-size='8' text-anchor='middle' font-weight='normal' fill='#111' >flags</text>
+<rect x='247.00' y='326.00' width='42.00' height='11.00' rx='0' fill='#b8431f' stroke='#aaa' stroke-width='0.4'/>
+<text x='268.0' y='334.5' font-size='8' text-anchor='middle' font-weight='normal' fill='#fff' >rejects</text>
+<rect x='293.00' y='326.00' width='42.00' height='11.00' rx='0' fill='#b8431f' stroke='#aaa' stroke-width='0.4'/>
+<text x='314.0' y='334.5' font-size='8' text-anchor='middle' font-weight='normal' fill='#fff' >rejects</text>
+<text x='4.0' y='348.0' font-size='8' text-anchor='start' font-weight='normal' fill='#777' >R2</text>
+<text x='26.0' y='348.0' font-size='8.5' text-anchor='start' font-weight='normal' fill='#111' >0xffc00080, lower case</text>
+<rect x='203.00' y='339.50' width='38.00' height='11.00' rx='0' fill='#fff' stroke='#aaa' stroke-width='0.4'/>
+<text x='222.0' y='348.0' font-size='8' text-anchor='middle' font-weight='normal' fill='#111' >silent</text>
+<rect x='247.00' y='339.50' width='42.00' height='11.00' rx='0' fill='#b8431f' stroke='#aaa' stroke-width='0.4'/>
+<text x='268.0' y='348.0' font-size='8' text-anchor='middle' font-weight='normal' fill='#fff' >rejects</text>
+<rect x='293.00' y='339.50' width='42.00' height='11.00' rx='0' fill='#b8431f' stroke='#aaa' stroke-width='0.4'/>
+<text x='314.0' y='348.0' font-size='8' text-anchor='middle' font-weight='normal' fill='#fff' >rejects</text>
+<text x='4.0' y='361.5' font-size='8' text-anchor='start' font-weight='normal' fill='#777' >R3</text>
+<text x='26.0' y='361.5' font-size='8.5' text-anchor='start' font-weight='normal' fill='#111' >-32767 * 128, the documented case</text>
+<rect x='203.00' y='353.00' width='38.00' height='11.00' rx='0' fill='#fff' stroke='#aaa' stroke-width='0.4'/>
+<text x='222.0' y='361.5' font-size='8' text-anchor='middle' font-weight='normal' fill='#111' >silent</text>
+<rect x='247.00' y='353.00' width='42.00' height='11.00' rx='0' fill='#b8431f' stroke='#aaa' stroke-width='0.4'/>
+<text x='268.0' y='361.5' font-size='8' text-anchor='middle' font-weight='normal' fill='#fff' >rejects</text>
+<rect x='293.00' y='353.00' width='42.00' height='11.00' rx='0' fill='#b8431f' stroke='#aaa' stroke-width='0.4'/>
+<text x='314.0' y='361.5' font-size='8' text-anchor='middle' font-weight='normal' fill='#fff' >rejects</text>
+<text x='4.0' y='375.0' font-size='8' text-anchor='start' font-weight='normal' fill='#777' >R4</text>
+<text x='26.0' y='375.0' font-size='8.5' text-anchor='start' font-weight='normal' fill='#111' >clamp to -32767, then &lt;&lt; 7</text>
+<rect x='203.00' y='366.50' width='38.00' height='11.00' rx='0' fill='#fff' stroke='#aaa' stroke-width='0.4'/>
+<text x='222.0' y='375.0' font-size='8' text-anchor='middle' font-weight='normal' fill='#111' >silent</text>
+<rect x='247.00' y='366.50' width='42.00' height='11.00' rx='0' fill='#fff' stroke='#aaa' stroke-width='0.4'/>
+<text x='268.0' y='375.0' font-size='8' text-anchor='middle' font-weight='normal' fill='#111' >accepts</text>
+<rect x='293.00' y='366.50' width='42.00' height='11.00' rx='0' fill='#fff' stroke='#aaa' stroke-width='0.4'/>
+<text x='314.0' y='375.0' font-size='8' text-anchor='middle' font-weight='normal' fill='#111' >accepts</text>
+<text x='4.0' y='388.5' font-size='8' text-anchor='start' font-weight='normal' fill='#777' >R5</text>
+<text x='26.0' y='388.5' font-size='8.5' text-anchor='start' font-weight='normal' fill='#111' >0xFFC12, a small number</text>
+<rect x='203.00' y='380.00' width='38.00' height='11.00' rx='0' fill='#cbb2e2' stroke='#aaa' stroke-width='0.4'/>
+<text x='222.0' y='388.5' font-size='8' text-anchor='middle' font-weight='normal' fill='#111' >flags</text>
+<rect x='247.00' y='380.00' width='42.00' height='11.00' rx='0' fill='#fff' stroke='#aaa' stroke-width='0.4'/>
+<text x='268.0' y='388.5' font-size='8' text-anchor='middle' font-weight='normal' fill='#111' >accepts</text>
+<rect x='293.00' y='380.00' width='42.00' height='11.00' rx='0' fill='#fff' stroke='#aaa' stroke-width='0.4'/>
+<text x='314.0' y='388.5' font-size='8' text-anchor='middle' font-weight='normal' fill='#111' >accepts</text>
+<text x='4.0' y='402.0' font-size='8' text-anchor='start' font-weight='normal' fill='#777' >R6</text>
+<text x='26.0' y='402.0' font-size='8.5' text-anchor='start' font-weight='normal' fill='#111' >0xFFD00000, past the range</text>
+<rect x='203.00' y='393.50' width='38.00' height='11.00' rx='0' fill='#fff' stroke='#aaa' stroke-width='0.4'/>
+<text x='222.0' y='402.0' font-size='8' text-anchor='middle' font-weight='normal' fill='#111' >silent</text>
+<rect x='247.00' y='393.50' width='42.00' height='11.00' rx='0' fill='#fff' stroke='#aaa' stroke-width='0.4'/>
+<text x='268.0' y='402.0' font-size='8' text-anchor='middle' font-weight='normal' fill='#111' >accepts</text>
+<rect x='293.00' y='393.50' width='42.00' height='11.00' rx='0' fill='#fff' stroke='#aaa' stroke-width='0.4'/>
+<text x='314.0' y='402.0' font-size='8' text-anchor='middle' font-weight='normal' fill='#111' >accepts</text>
+</svg>

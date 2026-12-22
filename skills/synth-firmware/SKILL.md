@@ -57,13 +57,14 @@ These cause link failures, crashes, or audio glitches. The build catches most,
 but write code that respects them from the start. Full list in
 [references/chip-rules.md](references/chip-rules.md). The ones that bite:
 
-- **Integers only.** No `float`/`double` (no FPU, no libgcc soft-float → link
-  fails). Use fixed point: Q15 for levels, Q12 for gains, 32-bit phase for
+- **Fixed point by default.** Never `double` at run time. `float` links only when
+  `tools/build.py` turns the chip's FPU on (`-mfprev1`); the GR!MM / COQUI build
+  does not. Otherwise Q15 for levels, Q12 for gains, 32-bit phase for
   oscillators. Compute constants on the host and emit them as numbers
   (`tools/gen_tables.py`).
-- **No 64-bit division.** `a / b` on 64-bit values needs `__udivdi3`, absent →
-  link fails. Shift, or divide 32-bit values. Division by zero does not trap; it
-  returns garbage — guard divisors.
+- **No 64-bit divisor.** 64 / 32 is one instruction and is fine. A 64-bit divisor
+  needs `__udivdi3`, absent → link fails: cast it to 32 bits, or shift. Division
+  by zero does not trap; it returns garbage — guard divisors.
 - **Audio budget.** `app_audio()` has 5.8 ms for 256 frames, less in practice.
   Target under **2.9 ms**. Do per-block work (every 16–32 frames), not per-frame.
   Measure with `fm1_ticks()` on host *and* `tools/fm1_cpu.py` on the device.

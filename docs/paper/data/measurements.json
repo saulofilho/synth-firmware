@@ -1,0 +1,2213 @@
+{
+ "plugin": "9f5f3ab",
+ "trees": {
+  "COQUÍ": {
+   "ref": "8190fc0",
+   "commit": "8190fc0",
+   "build_exit": 0,
+   "build_s": 12.3,
+   "files": 73,
+   "lines": 29281,
+   "findings_new": {},
+   "fpu_flags": false,
+   "findings": {
+    "div64": 21
+   },
+   "files_with_findings": 6,
+   "budget": {
+    "image": 486172,
+    "ram": 86600,
+    "ram_max": 98304,
+    "pool": 342424,
+    "pool_max": 344064
+   },
+   "div64_by_32": 22,
+   "calls_udivdi3": false
+  },
+  "GR!MM 2.0.2": {
+   "ref": "v2.0.2",
+   "commit": "b519acb",
+   "build_exit": 0,
+   "build_s": 12.5,
+   "files": 72,
+   "lines": 28823,
+   "findings_new": {},
+   "fpu_flags": false,
+   "findings": {
+    "div64": 22
+   },
+   "files_with_findings": 7,
+   "budget": {
+    "image": 506108,
+    "ram": 87928,
+    "ram_max": 98304,
+    "pool": 342392,
+    "pool_max": 344064
+   },
+   "div64_by_32": 22,
+   "calls_udivdi3": false
+  },
+  "COLD CASE 1.0": {
+   "ref": "v1.0",
+   "commit": "e2b7fc2",
+   "build_exit": 0,
+   "build_s": 19.1,
+   "files": 203,
+   "lines": 55551,
+   "findings_new": {
+    "float": 2
+   },
+   "fpu_flags": true,
+   "findings": {
+    "float": 1867,
+    "div64": 32
+   },
+   "files_with_findings": 106,
+   "budget": {
+    "image": 429000,
+    "ram": 94904,
+    "ram_max": 98304,
+    "pool": 327808,
+    "pool_max": 344064
+   },
+   "div64_by_32": 31,
+   "calls_udivdi3": false
+  }
+ },
+ "probes": [
+  {
+   "id": "F1",
+   "set": 1,
+   "group": "float",
+   "what": "product of two floats",
+   "code": "float f_a, f_b; int probe(int x){ return (int)(f_a * f_b) + x; }",
+   "lint": {
+    "float": 1
+   },
+   "new": {
+    "base": {
+     "float": 1
+    },
+    "fpu": {}
+   },
+   "base": {
+    "links": false,
+    "undefined": [
+     "__mulsf3"
+    ],
+    "rom": [],
+    "accepted": false,
+    "error": "build/firmware-probes/F1.base.o: In function `probe':\nbuild/firmware-probes/F1.c:(.text.probe+0x14): undefined reference to `__mulsf3'\nbuild/firmware-probes/F1.c:(.text.probe+0x14): relocation truncated to fit: R_PI32V2_LONG_JUMP_23M2 against undefined symbol `__mulsf3'",
+    "listing": []
+   },
+   "fpu": {
+    "links": true,
+    "undefined": [],
+    "rom": [],
+    "accepted": true,
+    "error": "",
+    "listing": [
+     "r1 = 29479500 <f_b : 1c1d24c >",
+     "r1 = [r1+0]",
+     "r2 = 29479496 <f_a : 1c1d248 >",
+     "r2 = [r2+0]",
+     "r2 = b[r2++=r10] (u)",
+     "b[r1++=r10] = r7",
+     "r0 += r1",
+     "rts",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop"
+    ]
+   }
+  },
+  {
+   "id": "F2",
+   "set": 1,
+   "group": "float",
+   "what": "product of two doubles",
+   "code": "double f_a, f_b; int probe(int x){ return (int)(f_a * f_b) + x; }",
+   "lint": {
+    "float": 1
+   },
+   "new": {
+    "base": {
+     "float": 1
+    },
+    "fpu": {
+     "float": 1
+    }
+   },
+   "base": {
+    "links": false,
+    "undefined": [
+     "__muldf3"
+    ],
+    "rom": [],
+    "accepted": false,
+    "error": "build/firmware-probes/F2.base.o: In function `probe':\nbuild/firmware-probes/F2.c:(.text.probe+0x18): undefined reference to `__muldf3'\nbuild/firmware-probes/F2.c:(.text.probe+0x18): relocation truncated to fit: R_PI32V2_LONG_JUMP_23M2 against undefined symbol `__muldf3'",
+    "listing": []
+   },
+   "fpu": {
+    "links": false,
+    "undefined": [
+     "__muldf3"
+    ],
+    "rom": [],
+    "accepted": false,
+    "error": "build/firmware-probes/F2.fpu.o: In function `probe':\nbuild/firmware-probes/F2.c:(.text.probe+0x18): undefined reference to `__muldf3'\nbuild/firmware-probes/F2.c:(.text.probe+0x18): relocation truncated to fit: R_PI32V2_LONG_JUMP_23M2 against undefined symbol `__muldf3'",
+    "listing": []
+   }
+  },
+  {
+   "id": "F3",
+   "set": 1,
+   "group": "float",
+   "what": "float literal, no type named",
+   "code": "int probe(int x){ return x * 1.5f; }",
+   "lint": {},
+   "new": {
+    "base": {
+     "float": 1
+    },
+    "fpu": {}
+   },
+   "base": {
+    "links": false,
+    "undefined": [
+     "__floatsisf"
+    ],
+    "rom": [],
+    "accepted": false,
+    "error": "build/firmware-probes/F3.base.o: In function `probe':\nbuild/firmware-probes/F3.c:(.text.probe+0x2): undefined reference to `__floatsisf'\nbuild/firmware-probes/F3.c:(.text.probe+0x2): relocation truncated to fit: R_PI32V2_LONG_JUMP_23M2 against undefined symbol `__floatsisf'",
+    "listing": []
+   },
+   "fpu": {
+    "links": true,
+    "undefined": [],
+    "rom": [],
+    "accepted": true,
+    "error": "",
+    "listing": [
+     "r1 = 0x3FC00000",
+     "tbb [r2]",
+     "rts",
+     "nop",
+     "nop"
+    ]
+   }
+  },
+  {
+   "id": "F4",
+   "set": 1,
+   "group": "float",
+   "what": "double folded to a constant",
+   "code": "int probe(int x){ return x * (int)((double)0.707 * 32768); }",
+   "lint": {
+    "float": 1
+   },
+   "new": {
+    "base": {},
+    "fpu": {}
+   },
+   "base": {
+    "links": true,
+    "undefined": [],
+    "rom": [],
+    "accepted": true,
+    "error": "",
+    "listing": [
+     "r1 = 23166 <firmware/src/coqui.c+0x5A7E : 5a7e >",
+     "r0 *= r1",
+     "rts",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop"
+    ]
+   },
+   "fpu": {
+    "links": true,
+    "undefined": [],
+    "rom": [],
+    "accepted": true,
+    "error": "",
+    "listing": [
+     "r1 = 23166 <firmware/src/coqui.c+0x5A7E : 5a7e >",
+     "r0 *= r1",
+     "rts",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop"
+    ]
+   }
+  },
+  {
+   "id": "F5",
+   "set": 1,
+   "group": "float",
+   "what": "literal folded, no type named",
+   "code": "int probe(int x){ return x * (int)(0.707 * 32768); }",
+   "lint": {},
+   "new": {
+    "base": {},
+    "fpu": {}
+   },
+   "base": {
+    "links": true,
+    "undefined": [],
+    "rom": [],
+    "accepted": true,
+    "error": "",
+    "listing": [
+     "r1 = 23166 <firmware/src/coqui.c+0x5A7E : 5a7e >",
+     "r0 *= r1",
+     "rts",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop"
+    ]
+   },
+   "fpu": {
+    "links": true,
+    "undefined": [],
+    "rom": [],
+    "accepted": true,
+    "error": "",
+    "listing": [
+     "r1 = 23166 <firmware/src/coqui.c+0x5A7E : 5a7e >",
+     "r0 *= r1",
+     "rts",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop"
+    ]
+   }
+  },
+  {
+   "id": "F6",
+   "set": 1,
+   "group": "float",
+   "what": "float between two comments",
+   "code": "int f_i; int probe(int x){ /* a */ float y = f_i; /* b */ return (int)(y * y) + x; }",
+   "lint": {},
+   "new": {
+    "base": {
+     "float": 1
+    },
+    "fpu": {}
+   },
+   "base": {
+    "links": false,
+    "undefined": [
+     "__floatsisf"
+    ],
+    "rom": [],
+    "accepted": false,
+    "error": "build/firmware-probes/F6.base.o: In function `probe':\nbuild/firmware-probes/F6.c:(.text.probe+0xc): undefined reference to `__floatsisf'\nbuild/firmware-probes/F6.c:(.text.probe+0xc): relocation truncated to fit: R_PI32V2_LONG_JUMP_23M2 against undefined symbol `__floatsisf'",
+    "listing": []
+   },
+   "fpu": {
+    "links": true,
+    "undefined": [],
+    "rom": [],
+    "accepted": true,
+    "error": "",
+    "listing": [
+     "r1 = 29479496 <f_i : 1c1d248 >",
+     "r1 = [r1+0]",
+     "b[r0++=r11] = r7",
+     "r2 = b[r1++=r10] (u)",
+     "b[r1++=r10] = r7",
+     "r0 += r1",
+     "rts",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop"
+    ]
+   }
+  },
+  {
+   "id": "F7",
+   "set": 1,
+   "group": "float",
+   "what": "the word in a string",
+   "code": "const char *probe(void){ return \"no float here\"; }",
+   "lint": {
+    "float": 1
+   },
+   "new": {
+    "base": {},
+    "fpu": {}
+   },
+   "base": {
+    "links": true,
+    "undefined": [],
+    "rom": [],
+    "accepted": true,
+    "error": "",
+    "listing": [
+     "r0 = 34035860 <GEN_ATK+0x20 : 2075894 >",
+     "rts",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop"
+    ]
+   },
+   "fpu": {
+    "links": true,
+    "undefined": [],
+    "rom": [],
+    "accepted": true,
+    "error": "",
+    "listing": [
+     "r0 = 34035860 <GEN_ATK+0x20 : 2075894 >",
+     "rts",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop"
+    ]
+   }
+  },
+  {
+   "id": "F8",
+   "set": 1,
+   "group": "float",
+   "what": "the word in a block comment",
+   "code": "/* gains are fixed point:\n   a float would not link */\nint probe(int x){ return x + 1; }",
+   "lint": {
+    "float": 1
+   },
+   "new": {
+    "base": {},
+    "fpu": {}
+   },
+   "base": {
+    "links": true,
+    "undefined": [],
+    "rom": [],
+    "accepted": true,
+    "error": "",
+    "listing": [
+     "r0 += 1",
+     "rts",
+     "nop"
+    ]
+   },
+   "fpu": {
+    "links": true,
+    "undefined": [],
+    "rom": [],
+    "accepted": true,
+    "error": "",
+    "listing": [
+     "r0 += 1",
+     "rts",
+     "nop"
+    ]
+   }
+  },
+  {
+   "id": "D1",
+   "set": 1,
+   "group": "div64",
+   "what": "u64 / u32",
+   "code": "unsigned f_d; unsigned probe(unsigned x){ return (unsigned)(((uint64_t)x << 16) / f_d); }",
+   "lint": {
+    "div64": 1
+   },
+   "new": {
+    "base": {},
+    "fpu": {}
+   },
+   "base": {
+    "links": true,
+    "undefined": [],
+    "rom": [],
+    "accepted": true,
+    "error": "",
+    "listing": [
+     "r1 = 29479496 <f_d : 1c1d248 >",
+     "r2 = [r1+0]",
+     "r1 = 0",
+     "r1_r0 <<= 16",
+     "r1_r0 = r1_r0 / r2 (u)",
+     "rts",
+     "nop"
+    ]
+   },
+   "fpu": {
+    "links": true,
+    "undefined": [],
+    "rom": [],
+    "accepted": true,
+    "error": "",
+    "listing": [
+     "r1 = 29479496 <f_d : 1c1d248 >",
+     "r2 = [r1+0]",
+     "r1 = 0",
+     "r1_r0 <<= 16",
+     "r1_r0 = r1_r0 / r2 (u)",
+     "rts",
+     "nop"
+    ]
+   }
+  },
+  {
+   "id": "D2",
+   "set": 1,
+   "group": "div64",
+   "what": "s64 / s32",
+   "code": "int f_d; int probe(int x){ return (int)(((int64_t)x << 16) / f_d); }",
+   "lint": {
+    "div64": 1
+   },
+   "new": {
+    "base": {},
+    "fpu": {}
+   },
+   "base": {
+    "links": true,
+    "undefined": [],
+    "rom": [],
+    "accepted": true,
+    "error": "",
+    "listing": [
+     "r1 = 29479496 <f_d : 1c1d248 >",
+     "r2 = [r1+0]",
+     "r1 = r0 >>> 31",
+     "r1_r0 <<= 16",
+     "r1_r0 = r1_r0 / r2 (s)",
+     "rts",
+     "nop"
+    ]
+   },
+   "fpu": {
+    "links": true,
+    "undefined": [],
+    "rom": [],
+    "accepted": true,
+    "error": "",
+    "listing": [
+     "r1 = 29479496 <f_d : 1c1d248 >",
+     "r2 = [r1+0]",
+     "r1 = r0 >>> 31",
+     "r1_r0 <<= 16",
+     "r1_r0 = r1_r0 / r2 (s)",
+     "rts",
+     "nop"
+    ]
+   }
+  },
+  {
+   "id": "D3",
+   "set": 1,
+   "group": "div64",
+   "what": "u64 % u32",
+   "code": "unsigned f_d; unsigned probe(unsigned x){ return (unsigned)(((uint64_t)x << 16) % f_d); }",
+   "lint": {
+    "div64": 1
+   },
+   "new": {
+    "base": {},
+    "fpu": {}
+   },
+   "base": {
+    "links": true,
+    "undefined": [],
+    "rom": [],
+    "accepted": true,
+    "error": "",
+    "listing": [
+     "[--sp] = {rets, r7-r4}",
+     "r2 = 29479496 <f_d : 1c1d248 >",
+     "r1 = 0",
+     "r4 = r0  #",
+     "r2 = [r2+0]",
+     "r5 = 0",
+     "r5_r4 <<= 16",
+     "r7_r6 = r5_r4 / r2 (u)",
+     "r3_r2 = r6 * r2 (u)",
+     "r3 = 0",
+     "r0 = r4 - r2",
+     "r1 = r5 - r3 - !c",
+     "{pc, r7-r4} = [sp++]"
+    ]
+   },
+   "fpu": {
+    "links": true,
+    "undefined": [],
+    "rom": [],
+    "accepted": true,
+    "error": "",
+    "listing": [
+     "[--sp] = {rets, r7-r4}",
+     "r2 = 29479496 <f_d : 1c1d248 >",
+     "r1 = 0",
+     "r4 = r0  #",
+     "r2 = [r2+0]",
+     "r5 = 0",
+     "r5_r4 <<= 16",
+     "r7_r6 = r5_r4 / r2 (u)",
+     "r3_r2 = r6 * r2 (u)",
+     "r3 = 0",
+     "r0 = r4 - r2",
+     "r1 = r5 - r3 - !c",
+     "{pc, r7-r4} = [sp++]"
+    ]
+   }
+  },
+  {
+   "id": "D4",
+   "set": 1,
+   "group": "div64",
+   "what": "s64 / constant 12",
+   "code": "int probe(int x){ return (int)(((int64_t)x << 16) / 12); }",
+   "lint": {
+    "div64": 1
+   },
+   "new": {
+    "base": {},
+    "fpu": {}
+   },
+   "base": {
+    "links": true,
+    "undefined": [],
+    "rom": [],
+    "accepted": true,
+    "error": "",
+    "listing": [
+     "r1 = r0 >>> 31",
+     "r1_r0 <<= 16",
+     "r2 = 12",
+     "r1_r0 = r1_r0 / r2 (s)",
+     "rts",
+     "nop",
+     "nop",
+     "nop",
+     "nop"
+    ]
+   },
+   "fpu": {
+    "links": true,
+    "undefined": [],
+    "rom": [],
+    "accepted": true,
+    "error": "",
+    "listing": [
+     "r1 = r0 >>> 31",
+     "r1_r0 <<= 16",
+     "r2 = 12",
+     "r1_r0 = r1_r0 / r2 (s)",
+     "rts",
+     "nop",
+     "nop",
+     "nop",
+     "nop"
+    ]
+   }
+  },
+  {
+   "id": "D5",
+   "set": 1,
+   "group": "div64",
+   "what": "u64 / u64",
+   "code": "uint64_t f_n, f_d; unsigned probe(unsigned x){ return (unsigned)((uint64_t)(f_n + x) / f_d); }",
+   "lint": {
+    "div64": 1
+   },
+   "new": {
+    "base": {
+     "div64": 1
+    },
+    "fpu": {
+     "div64": 1
+    }
+   },
+   "base": {
+    "links": false,
+    "undefined": [
+     "__udivdi3"
+    ],
+    "rom": [],
+    "accepted": false,
+    "error": "build/firmware-probes/D5.base.o: In function `probe':\nbuild/firmware-probes/D5.c:(.text.probe+0x20): undefined reference to `__udivdi3'\nbuild/firmware-probes/D5.c:(.text.probe+0x20): relocation truncated to fit: R_PI32V2_LONG_JUMP_23M2 against undefined symbol `__udivdi3'",
+    "listing": []
+   },
+   "fpu": {
+    "links": false,
+    "undefined": [
+     "__udivdi3"
+    ],
+    "rom": [],
+    "accepted": false,
+    "error": "build/firmware-probes/D5.fpu.o: In function `probe':\nbuild/firmware-probes/D5.c:(.text.probe+0x20): undefined reference to `__udivdi3'\nbuild/firmware-probes/D5.c:(.text.probe+0x20): relocation truncated to fit: R_PI32V2_LONG_JUMP_23M2 against undefined symbol `__udivdi3'",
+    "listing": []
+   }
+  },
+  {
+   "id": "D6",
+   "set": 1,
+   "group": "div64",
+   "what": "s64 / s64",
+   "code": "int64_t f_n, f_d; int probe(int x){ return (int)((int64_t)(f_n + x) / f_d); }",
+   "lint": {
+    "div64": 1
+   },
+   "new": {
+    "base": {
+     "div64": 1
+    },
+    "fpu": {
+     "div64": 1
+    }
+   },
+   "base": {
+    "links": false,
+    "undefined": [
+     "__divdi3"
+    ],
+    "rom": [],
+    "accepted": false,
+    "error": "build/firmware-probes/D6.base.o: In function `probe':\nbuild/firmware-probes/D6.c:(.text.probe+0x20): undefined reference to `__divdi3'\nbuild/firmware-probes/D6.c:(.text.probe+0x20): relocation truncated to fit: R_PI32V2_LONG_JUMP_23M2 against undefined symbol `__divdi3'",
+    "listing": []
+   },
+   "fpu": {
+    "links": false,
+    "undefined": [
+     "__divdi3"
+    ],
+    "rom": [],
+    "accepted": false,
+    "error": "build/firmware-probes/D6.fpu.o: In function `probe':\nbuild/firmware-probes/D6.c:(.text.probe+0x20): undefined reference to `__divdi3'\nbuild/firmware-probes/D6.c:(.text.probe+0x20): relocation truncated to fit: R_PI32V2_LONG_JUMP_23M2 against undefined symbol `__divdi3'",
+    "listing": []
+   }
+  },
+  {
+   "id": "D7",
+   "set": 1,
+   "group": "div64",
+   "what": "u64 % u64",
+   "code": "uint64_t f_n, f_d; unsigned probe(unsigned x){ return (unsigned)((uint64_t)(f_n + x) % f_d); }",
+   "lint": {
+    "div64": 1
+   },
+   "new": {
+    "base": {
+     "div64": 1
+    },
+    "fpu": {
+     "div64": 1
+    }
+   },
+   "base": {
+    "links": false,
+    "undefined": [
+     "__umoddi3"
+    ],
+    "rom": [],
+    "accepted": false,
+    "error": "build/firmware-probes/D7.base.o: In function `probe':\nbuild/firmware-probes/D7.c:(.text.probe+0x20): undefined reference to `__umoddi3'\nbuild/firmware-probes/D7.c:(.text.probe+0x20): relocation truncated to fit: R_PI32V2_LONG_JUMP_23M2 against undefined symbol `__umoddi3'",
+    "listing": []
+   },
+   "fpu": {
+    "links": false,
+    "undefined": [
+     "__umoddi3"
+    ],
+    "rom": [],
+    "accepted": false,
+    "error": "build/firmware-probes/D7.fpu.o: In function `probe':\nbuild/firmware-probes/D7.c:(.text.probe+0x20): undefined reference to `__umoddi3'\nbuild/firmware-probes/D7.c:(.text.probe+0x20): relocation truncated to fit: R_PI32V2_LONG_JUMP_23M2 against undefined symbol `__umoddi3'",
+    "listing": []
+   }
+  },
+  {
+   "id": "D8",
+   "set": 1,
+   "group": "div64",
+   "what": "u64 / u64, types on other lines",
+   "code": "uint64_t f_n, f_d;\nunsigned probe(unsigned x){ return (unsigned)((f_n + x) / f_d); }",
+   "lint": {},
+   "new": {
+    "base": {
+     "div64": 1
+    },
+    "fpu": {
+     "div64": 1
+    }
+   },
+   "base": {
+    "links": false,
+    "undefined": [
+     "__udivdi3"
+    ],
+    "rom": [],
+    "accepted": false,
+    "error": "build/firmware-probes/D8.base.o: In function `probe':\nbuild/firmware-probes/D8.c:(.text.probe+0x20): undefined reference to `__udivdi3'\nbuild/firmware-probes/D8.c:(.text.probe+0x20): relocation truncated to fit: R_PI32V2_LONG_JUMP_23M2 against undefined symbol `__udivdi3'",
+    "listing": []
+   },
+   "fpu": {
+    "links": false,
+    "undefined": [
+     "__udivdi3"
+    ],
+    "rom": [],
+    "accepted": false,
+    "error": "build/firmware-probes/D8.fpu.o: In function `probe':\nbuild/firmware-probes/D8.c:(.text.probe+0x20): undefined reference to `__udivdi3'\nbuild/firmware-probes/D8.c:(.text.probe+0x20): relocation truncated to fit: R_PI32V2_LONG_JUMP_23M2 against undefined symbol `__udivdi3'",
+    "listing": []
+   }
+  },
+  {
+   "id": "D9",
+   "set": 1,
+   "group": "div64",
+   "what": "u64 /= u64, types on other lines",
+   "code": "uint64_t f_n, f_d;\nunsigned probe(unsigned x){ f_n /= f_d; return (unsigned)f_n + x; }",
+   "lint": {},
+   "new": {
+    "base": {
+     "div64": 1
+    },
+    "fpu": {
+     "div64": 1
+    }
+   },
+   "base": {
+    "links": false,
+    "undefined": [
+     "__udivdi3"
+    ],
+    "rom": [],
+    "accepted": false,
+    "error": "build/firmware-probes/D9.base.o: In function `probe':\nbuild/firmware-probes/D9.c:(.text.probe+0x18): undefined reference to `__udivdi3'\nbuild/firmware-probes/D9.c:(.text.probe+0x18): relocation truncated to fit: R_PI32V2_LONG_JUMP_23M2 against undefined symbol `__udivdi3'",
+    "listing": []
+   },
+   "fpu": {
+    "links": false,
+    "undefined": [
+     "__udivdi3"
+    ],
+    "rom": [],
+    "accepted": false,
+    "error": "build/firmware-probes/D9.fpu.o: In function `probe':\nbuild/firmware-probes/D9.c:(.text.probe+0x18): undefined reference to `__udivdi3'\nbuild/firmware-probes/D9.c:(.text.probe+0x18): relocation truncated to fit: R_PI32V2_LONG_JUMP_23M2 against undefined symbol `__udivdi3'",
+    "listing": []
+   }
+  },
+  {
+   "id": "D10",
+   "set": 1,
+   "group": "div64",
+   "what": "64-bit product, 32-bit divide",
+   "code": "int f_g; int probe(int x){ return (int)(((int64_t)(x / 12) * f_g) >> 15); }",
+   "lint": {
+    "div64": 1
+   },
+   "new": {
+    "base": {},
+    "fpu": {}
+   },
+   "base": {
+    "links": true,
+    "undefined": [],
+    "rom": [],
+    "accepted": true,
+    "error": "",
+    "listing": [
+     "r1 = 29479496 <f_g : 1c1d248 >",
+     "r2 = 12",
+     "r0 = r0 / r2 (s)  #",
+     "r1 = [r1+0]",
+     "r1_r0 = r1 * r0 (s)",
+     "r1_r0 >>= 15",
+     "rts",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop"
+    ]
+   },
+   "fpu": {
+    "links": true,
+    "undefined": [],
+    "rom": [],
+    "accepted": true,
+    "error": "",
+    "listing": [
+     "r1 = 29479496 <f_g : 1c1d248 >",
+     "r2 = 12",
+     "r0 = r0 / r2 (s)  #",
+     "r1 = [r1+0]",
+     "r1_r0 = r1 * r0 (s)",
+     "r1_r0 >>= 15",
+     "rts",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop"
+    ]
+   }
+  },
+  {
+   "id": "R1",
+   "set": 1,
+   "group": "rom",
+   "what": "0xFFC00080",
+   "code": "int probe(int x){ return x == 0 ? (int)0xFFC00080 : x; }",
+   "lint": {
+    "rom": 1
+   },
+   "new": {
+    "base": {
+     "rom": 1
+    },
+    "fpu": {
+     "rom": 1
+    }
+   },
+   "base": {
+    "links": true,
+    "undefined": [],
+    "rom": [
+     "0xffc00080"
+    ],
+    "accepted": false,
+    "error": "",
+    "listing": [
+     "if (r0 != 0) goto 6 <probe+0x8 : 20234e2 >",
+     "r0 = 4290773120 <_data_load+0xFDB89C34 : ffc00080 >",
+     "rts",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop"
+    ]
+   },
+   "fpu": {
+    "links": true,
+    "undefined": [],
+    "rom": [
+     "0xffc00080"
+    ],
+    "accepted": false,
+    "error": "",
+    "listing": [
+     "if (r0 != 0) goto 6 <probe+0x8 : 20234e2 >",
+     "r0 = 4290773120 <_data_load+0xFDB89C34 : ffc00080 >",
+     "rts",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop"
+    ]
+   }
+  },
+  {
+   "id": "R2",
+   "set": 1,
+   "group": "rom",
+   "what": "0xffc00080, lower case",
+   "code": "int probe(int x){ return x == 0 ? (int)0xffc00080 : x; }",
+   "lint": {},
+   "new": {
+    "base": {
+     "rom": 1
+    },
+    "fpu": {
+     "rom": 1
+    }
+   },
+   "base": {
+    "links": true,
+    "undefined": [],
+    "rom": [
+     "0xffc00080"
+    ],
+    "accepted": false,
+    "error": "",
+    "listing": [
+     "if (r0 != 0) goto 6 <probe+0x8 : 20234e2 >",
+     "r0 = 4290773120 <_data_load+0xFDB89C34 : ffc00080 >",
+     "rts",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop"
+    ]
+   },
+   "fpu": {
+    "links": true,
+    "undefined": [],
+    "rom": [
+     "0xffc00080"
+    ],
+    "accepted": false,
+    "error": "",
+    "listing": [
+     "if (r0 != 0) goto 6 <probe+0x8 : 20234e2 >",
+     "r0 = 4290773120 <_data_load+0xFDB89C34 : ffc00080 >",
+     "rts",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop"
+    ]
+   }
+  },
+  {
+   "id": "R3",
+   "set": 1,
+   "group": "rom",
+   "what": "-32767 * 128, the documented case",
+   "code": "int probe(int x){ return x == 0 ? -32767 * 128 : x; }",
+   "lint": {},
+   "new": {
+    "base": {
+     "rom": 1
+    },
+    "fpu": {
+     "rom": 1
+    }
+   },
+   "base": {
+    "links": true,
+    "undefined": [],
+    "rom": [
+     "0xffc00080"
+    ],
+    "accepted": false,
+    "error": "",
+    "listing": [
+     "if (r0 != 0) goto 6 <probe+0x8 : 20234e2 >",
+     "r0 = 4290773120 <_data_load+0xFDB89C34 : ffc00080 >",
+     "rts",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop"
+    ]
+   },
+   "fpu": {
+    "links": true,
+    "undefined": [],
+    "rom": [
+     "0xffc00080"
+    ],
+    "accepted": false,
+    "error": "",
+    "listing": [
+     "if (r0 != 0) goto 6 <probe+0x8 : 20234e2 >",
+     "r0 = 4290773120 <_data_load+0xFDB89C34 : ffc00080 >",
+     "rts",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop"
+    ]
+   }
+  },
+  {
+   "id": "R4",
+   "set": 1,
+   "group": "rom",
+   "what": "clamp to -32767, then << 7",
+   "code": "int probe(int x){ if (x < -32767) x = -32767; return x << 7; }",
+   "lint": {},
+   "new": {
+    "base": {},
+    "fpu": {}
+   },
+   "base": {
+    "links": true,
+    "undefined": [],
+    "rom": [],
+    "accepted": true,
+    "error": "",
+    "listing": [
+     "r1 = -32767 <_data_load+0xFFFFFFFFFDF81BB4 : ffffffffffff8000 >",
+     "r0 = smax(r0, r1)",
+     "r0 = r0 << 7",
+     "rts",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop"
+    ]
+   },
+   "fpu": {
+    "links": true,
+    "undefined": [],
+    "rom": [],
+    "accepted": true,
+    "error": "",
+    "listing": [
+     "r1 = -32767 <_data_load+0xFFFFFFFFFDF81BB4 : ffffffffffff8000 >",
+     "r0 = smax(r0, r1)",
+     "r0 = r0 << 7",
+     "rts",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop"
+    ]
+   }
+  },
+  {
+   "id": "R5",
+   "set": 1,
+   "group": "rom",
+   "what": "0xFFC12, a small number",
+   "code": "int probe(int x){ return x == 0 ? 0xFFC12 : x; }",
+   "lint": {
+    "rom": 1
+   },
+   "new": {
+    "base": {},
+    "fpu": {}
+   },
+   "base": {
+    "links": true,
+    "undefined": [],
+    "rom": [],
+    "accepted": true,
+    "error": "",
+    "listing": [
+     "if (r0 != 0) goto 6 <probe+0x8 : 20234e2 >",
+     "r0 = 1047570 <firmware/src/coqui.c+0xFFC12 : ffc12 >",
+     "rts",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop"
+    ]
+   },
+   "fpu": {
+    "links": true,
+    "undefined": [],
+    "rom": [],
+    "accepted": true,
+    "error": "",
+    "listing": [
+     "if (r0 != 0) goto 6 <probe+0x8 : 20234e2 >",
+     "r0 = 1047570 <firmware/src/coqui.c+0xFFC12 : ffc12 >",
+     "rts",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop"
+    ]
+   }
+  },
+  {
+   "id": "R6",
+   "set": 1,
+   "group": "rom",
+   "what": "0xFFD00000, past the range",
+   "code": "int probe(int x){ return x == 0 ? (int)0xFFD00000 : x; }",
+   "lint": {},
+   "new": {
+    "base": {},
+    "fpu": {}
+   },
+   "base": {
+    "links": true,
+    "undefined": [],
+    "rom": [],
+    "accepted": true,
+    "error": "",
+    "listing": [
+     "if (r0 != 0) goto 6 <probe+0x8 : 20234e2 >",
+     "r0 = 4291821568 <_data_load+0xFDC89BB4 : ffd00000 >",
+     "rts",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop"
+    ]
+   },
+   "fpu": {
+    "links": true,
+    "undefined": [],
+    "rom": [],
+    "accepted": true,
+    "error": "",
+    "listing": [
+     "if (r0 != 0) goto 6 <probe+0x8 : 20234e2 >",
+     "r0 = 4291821568 <_data_load+0xFDC89BB4 : ffd00000 >",
+     "rts",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop"
+    ]
+   }
+  },
+  {
+   "id": "G1",
+   "set": 2,
+   "group": "float",
+   "what": "float behind a typedef",
+   "code": "typedef float gain_t; gain_t f_g; int probe(int x){ return (int)(f_g * f_g) + x; }",
+   "lint": {
+    "float": 1
+   },
+   "new": {
+    "base": {
+     "float": 1
+    },
+    "fpu": {}
+   },
+   "base": {
+    "links": false,
+    "undefined": [
+     "__mulsf3"
+    ],
+    "rom": [],
+    "accepted": false,
+    "error": "build/firmware-probes/G1.base.o: In function `probe':\nbuild/firmware-probes/G1.c:(.text.probe+0xe): undefined reference to `__mulsf3'\nbuild/firmware-probes/G1.c:(.text.probe+0xe): relocation truncated to fit: R_PI32V2_LONG_JUMP_23M2 against undefined symbol `__mulsf3'",
+    "listing": []
+   },
+   "fpu": {
+    "links": true,
+    "undefined": [],
+    "rom": [],
+    "accepted": true,
+    "error": "",
+    "listing": [
+     "r1 = 29479496 <f_g : 1c1d248 >",
+     "r1 = [r1+0]",
+     "r2 = b[r1++=r10] (u)",
+     "b[r1++=r10] = r7",
+     "r0 += r1",
+     "rts",
+     "nop"
+    ]
+   }
+  },
+  {
+   "id": "G2",
+   "set": 2,
+   "group": "float",
+   "what": "the word in a // comment",
+   "code": "int probe(int x){ return x + 1; } // was float",
+   "lint": {},
+   "new": {
+    "base": {},
+    "fpu": {}
+   },
+   "base": {
+    "links": true,
+    "undefined": [],
+    "rom": [],
+    "accepted": true,
+    "error": "",
+    "listing": [
+     "r0 += 1",
+     "rts",
+     "nop"
+    ]
+   },
+   "fpu": {
+    "links": true,
+    "undefined": [],
+    "rom": [],
+    "accepted": true,
+    "error": "",
+    "listing": [
+     "r0 += 1",
+     "rts",
+     "nop"
+    ]
+   }
+  },
+  {
+   "id": "G3",
+   "set": 2,
+   "group": "float",
+   "what": "float declared, never computed",
+   "code": "extern float f_a; int probe(int x){ return x + 1; }",
+   "lint": {
+    "float": 1
+   },
+   "new": {
+    "base": {
+     "float": 1
+    },
+    "fpu": {}
+   },
+   "base": {
+    "links": true,
+    "undefined": [],
+    "rom": [],
+    "accepted": true,
+    "error": "",
+    "listing": [
+     "r0 += 1",
+     "rts",
+     "nop"
+    ]
+   },
+   "fpu": {
+    "links": true,
+    "undefined": [],
+    "rom": [],
+    "accepted": true,
+    "error": "",
+    "listing": [
+     "r0 += 1",
+     "rts",
+     "nop"
+    ]
+   }
+  },
+  {
+   "id": "G4",
+   "set": 2,
+   "group": "float",
+   "what": "literal 1e3f",
+   "code": "int probe(int x){ return x * 1e3f; }",
+   "lint": {},
+   "new": {
+    "base": {
+     "float": 1
+    },
+    "fpu": {}
+   },
+   "base": {
+    "links": false,
+    "undefined": [
+     "__floatsisf"
+    ],
+    "rom": [],
+    "accepted": false,
+    "error": "build/firmware-probes/G4.base.o: In function `probe':\nbuild/firmware-probes/G4.c:(.text.probe+0x2): undefined reference to `__floatsisf'\nbuild/firmware-probes/G4.c:(.text.probe+0x2): relocation truncated to fit: R_PI32V2_LONG_JUMP_23M2 against undefined symbol `__floatsisf'",
+    "listing": []
+   },
+   "fpu": {
+    "links": true,
+    "undefined": [],
+    "rom": [],
+    "accepted": true,
+    "error": "",
+    "listing": [
+     "r1 = 1148846080 <_data_load+0x42729BB4 : 447a0000 >",
+     "tbb [r2]",
+     "rts",
+     "nop"
+    ]
+   }
+  },
+  {
+   "id": "G5",
+   "set": 2,
+   "group": "float",
+   "what": "double literal at run time",
+   "code": "int probe(int x){ return x * 0.3; }",
+   "lint": {},
+   "new": {
+    "base": {
+     "float": 1
+    },
+    "fpu": {
+     "float": 1
+    }
+   },
+   "base": {
+    "links": false,
+    "undefined": [
+     "__floatsidf"
+    ],
+    "rom": [],
+    "accepted": false,
+    "error": "build/firmware-probes/G5.base.o: In function `probe':\nbuild/firmware-probes/G5.c:(.text.probe+0x2): undefined reference to `__floatsidf'\nbuild/firmware-probes/G5.c:(.text.probe+0x2): relocation truncated to fit: R_PI32V2_LONG_JUMP_23M2 against undefined symbol `__floatsidf'",
+    "listing": []
+   },
+   "fpu": {
+    "links": false,
+    "undefined": [
+     "__floatsidf"
+    ],
+    "rom": [],
+    "accepted": false,
+    "error": "build/firmware-probes/G5.fpu.o: In function `probe':\nbuild/firmware-probes/G5.c:(.text.probe+0x2): undefined reference to `__floatsidf'\nbuild/firmware-probes/G5.c:(.text.probe+0x2): relocation truncated to fit: R_PI32V2_LONG_JUMP_23M2 against undefined symbol `__floatsidf'",
+    "listing": []
+   }
+  },
+  {
+   "id": "E1",
+   "set": 2,
+   "group": "div64",
+   "what": "divisor u32 cast to u64",
+   "code": "unsigned f_d; unsigned probe(unsigned x){ return (unsigned)(((uint64_t)x << 16) / (uint64_t)f_d); }",
+   "lint": {
+    "div64": 1
+   },
+   "new": {
+    "base": {},
+    "fpu": {}
+   },
+   "base": {
+    "links": true,
+    "undefined": [],
+    "rom": [],
+    "accepted": true,
+    "error": "",
+    "listing": [
+     "r1 = 29479496 <f_d : 1c1d248 >",
+     "r2 = [r1+0]",
+     "r1 = 0",
+     "r1_r0 <<= 16",
+     "r1_r0 = r1_r0 / r2 (u)",
+     "rts",
+     "nop"
+    ]
+   },
+   "fpu": {
+    "links": true,
+    "undefined": [],
+    "rom": [],
+    "accepted": true,
+    "error": "",
+    "listing": [
+     "r1 = 29479496 <f_d : 1c1d248 >",
+     "r2 = [r1+0]",
+     "r1 = 0",
+     "r1_r0 <<= 16",
+     "r1_r0 = r1_r0 / r2 (u)",
+     "rts",
+     "nop"
+    ]
+   }
+  },
+  {
+   "id": "E2",
+   "set": 2,
+   "group": "div64",
+   "what": "divisor 1000ull",
+   "code": "unsigned probe(unsigned x){ return (unsigned)(((uint64_t)x << 16) / 1000ull); }",
+   "lint": {
+    "div64": 1
+   },
+   "new": {
+    "base": {},
+    "fpu": {}
+   },
+   "base": {
+    "links": true,
+    "undefined": [],
+    "rom": [],
+    "accepted": true,
+    "error": "",
+    "listing": [
+     "r1 = 0",
+     "r1_r0 <<= 16",
+     "r2 = 1000 <firmware/src/coqui.c+0x3E8 : 3e8 >",
+     "r1_r0 = r1_r0 / r2 (u)",
+     "rts",
+     "nop",
+     "nop",
+     "nop"
+    ]
+   },
+   "fpu": {
+    "links": true,
+    "undefined": [],
+    "rom": [],
+    "accepted": true,
+    "error": "",
+    "listing": [
+     "r1 = 0",
+     "r1_r0 <<= 16",
+     "r2 = 1000 <firmware/src/coqui.c+0x3E8 : 3e8 >",
+     "r1_r0 = r1_r0 / r2 (u)",
+     "rts",
+     "nop",
+     "nop",
+     "nop"
+    ]
+   }
+  },
+  {
+   "id": "E3",
+   "set": 2,
+   "group": "div64",
+   "what": "u64 parameters",
+   "code": "unsigned probe(uint64_t n, uint64_t d){ return (unsigned)(n / d); }",
+   "lint": {
+    "div64": 1
+   },
+   "new": {
+    "base": {
+     "div64": 1
+    },
+    "fpu": {
+     "div64": 1
+    }
+   },
+   "base": {
+    "links": false,
+    "undefined": [
+     "__udivdi3"
+    ],
+    "rom": [],
+    "accepted": false,
+    "error": "build/firmware-probes/E3.base.o: In function `probe':\nbuild/firmware-probes/E3.c:(.text.probe+0x2): undefined reference to `__udivdi3'\nbuild/firmware-probes/E3.c:(.text.probe+0x2): relocation truncated to fit: R_PI32V2_LONG_JUMP_23M2 against undefined symbol `__udivdi3'",
+    "listing": []
+   },
+   "fpu": {
+    "links": false,
+    "undefined": [
+     "__udivdi3"
+    ],
+    "rom": [],
+    "accepted": false,
+    "error": "build/firmware-probes/E3.fpu.o: In function `probe':\nbuild/firmware-probes/E3.c:(.text.probe+0x2): undefined reference to `__udivdi3'\nbuild/firmware-probes/E3.c:(.text.probe+0x2): relocation truncated to fit: R_PI32V2_LONG_JUMP_23M2 against undefined symbol `__udivdi3'",
+    "listing": []
+   }
+  },
+  {
+   "id": "E4",
+   "set": 2,
+   "group": "div64",
+   "what": "u64 struct fields",
+   "code": "struct { uint64_t n, d; } f_s;\nunsigned probe(unsigned x){ return (unsigned)(f_s.n / f_s.d) + x; }",
+   "lint": {},
+   "new": {
+    "base": {
+     "div64": 1
+    },
+    "fpu": {
+     "div64": 1
+    }
+   },
+   "base": {
+    "links": false,
+    "undefined": [
+     "__udivdi3"
+    ],
+    "rom": [],
+    "accepted": false,
+    "error": "build/firmware-probes/E4.base.o: In function `probe':\nbuild/firmware-probes/E4.c:(.text.probe+0x12): undefined reference to `__udivdi3'\nbuild/firmware-probes/E4.c:(.text.probe+0x12): relocation truncated to fit: R_PI32V2_LONG_JUMP_23M2 against undefined symbol `__udivdi3'",
+    "listing": []
+   },
+   "fpu": {
+    "links": false,
+    "undefined": [
+     "__udivdi3"
+    ],
+    "rom": [],
+    "accepted": false,
+    "error": "build/firmware-probes/E4.fpu.o: In function `probe':\nbuild/firmware-probes/E4.c:(.text.probe+0x12): undefined reference to `__udivdi3'\nbuild/firmware-probes/E4.c:(.text.probe+0x12): relocation truncated to fit: R_PI32V2_LONG_JUMP_23M2 against undefined symbol `__udivdi3'",
+    "listing": []
+   }
+  },
+  {
+   "id": "E5",
+   "set": 2,
+   "group": "div64",
+   "what": "divisor (u64 + 1)",
+   "code": "uint64_t f_n, f_d;\nunsigned probe(unsigned x){ return (unsigned)(f_n / (f_d + 1)) + x; }",
+   "lint": {},
+   "new": {
+    "base": {
+     "div64": 1
+    },
+    "fpu": {
+     "div64": 1
+    }
+   },
+   "base": {
+    "links": false,
+    "undefined": [
+     "__udivdi3"
+    ],
+    "rom": [],
+    "accepted": false,
+    "error": "build/firmware-probes/E5.base.o: In function `probe':\nbuild/firmware-probes/E5.c:(.text.probe+0x22): undefined reference to `__udivdi3'\nbuild/firmware-probes/E5.c:(.text.probe+0x22): relocation truncated to fit: R_PI32V2_LONG_JUMP_23M2 against undefined symbol `__udivdi3'",
+    "listing": []
+   },
+   "fpu": {
+    "links": false,
+    "undefined": [
+     "__udivdi3"
+    ],
+    "rom": [],
+    "accepted": false,
+    "error": "build/firmware-probes/E5.fpu.o: In function `probe':\nbuild/firmware-probes/E5.c:(.text.probe+0x22): undefined reference to `__udivdi3'\nbuild/firmware-probes/E5.c:(.text.probe+0x22): relocation truncated to fit: R_PI32V2_LONG_JUMP_23M2 against undefined symbol `__udivdi3'",
+    "listing": []
+   }
+  },
+  {
+   "id": "E6",
+   "set": 2,
+   "group": "div64",
+   "what": "u64 divisor cast to u32",
+   "code": "uint64_t f_n, f_d;\nunsigned probe(unsigned x){ return (unsigned)(f_n / (uint32_t)f_d) + x; }",
+   "lint": {},
+   "new": {
+    "base": {},
+    "fpu": {}
+   },
+   "base": {
+    "links": true,
+    "undefined": [],
+    "rom": [],
+    "accepted": true,
+    "error": "",
+    "listing": [
+     "r1 = 29479496 <f_n : 1c1d248 >",
+     "r3_r2 = d[r1+0]",
+     "r1 = 29479504 <f_d : 1c1d250 >",
+     "r1 = [r1+0]",
+     "r3_r2 = r3_r2 / r1 (u)",
+     "r0 += r2",
+     "rts",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop"
+    ]
+   },
+   "fpu": {
+    "links": true,
+    "undefined": [],
+    "rom": [],
+    "accepted": true,
+    "error": "",
+    "listing": [
+     "r1 = 29479496 <f_n : 1c1d248 >",
+     "r3_r2 = d[r1+0]",
+     "r1 = 29479504 <f_d : 1c1d250 >",
+     "r1 = [r1+0]",
+     "r3_r2 = r3_r2 / r1 (u)",
+     "r0 += r2",
+     "rts",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop"
+    ]
+   }
+  },
+  {
+   "id": "E7",
+   "set": 2,
+   "group": "div64",
+   "what": "u32 divisor, same name u64 elsewhere",
+   "code": "unsigned other(uint64_t d){ return (unsigned)(d >> 7); }\nunsigned probe(unsigned x, unsigned d){ return (unsigned)(((uint64_t)x << 16) / d); }",
+   "lint": {
+    "div64": 1
+   },
+   "new": {
+    "base": {},
+    "fpu": {}
+   },
+   "base": {
+    "links": true,
+    "undefined": [],
+    "rom": [],
+    "accepted": true,
+    "error": "",
+    "listing": [
+     "r2 = r0",
+     "r3 = 0",
+     "r3_r2 <<= 16",
+     "r1_r0 = r3_r2 / r1 (u)",
+     "rts",
+     "nop",
+     "nop",
+     "nop",
+     "nop"
+    ]
+   },
+   "fpu": {
+    "links": true,
+    "undefined": [],
+    "rom": [],
+    "accepted": true,
+    "error": "",
+    "listing": [
+     "r2 = r0",
+     "r3 = 0",
+     "r3_r2 <<= 16",
+     "r1_r0 = r3_r2 / r1 (u)",
+     "rts",
+     "nop",
+     "nop",
+     "nop",
+     "nop"
+    ]
+   }
+  },
+  {
+   "id": "E8",
+   "set": 2,
+   "group": "div64",
+   "what": "u64 divisor behind a macro",
+   "code": "uint64_t f_n, f_d;\n#define SPAN (f_d - f_n)\nunsigned probe(unsigned x){ return (unsigned)(f_n / SPAN) + x; }",
+   "lint": {},
+   "new": {
+    "base": {
+     "div64": 1
+    },
+    "fpu": {
+     "div64": 1
+    }
+   },
+   "base": {
+    "links": false,
+    "undefined": [
+     "__udivdi3"
+    ],
+    "rom": [],
+    "accepted": false,
+    "error": "build/firmware-probes/E8.base.o: In function `probe':\nbuild/firmware-probes/E8.c:(.text.probe+0x24): undefined reference to `__udivdi3'\nbuild/firmware-probes/E8.c:(.text.probe+0x24): relocation truncated to fit: R_PI32V2_LONG_JUMP_23M2 against undefined symbol `__udivdi3'",
+    "listing": []
+   },
+   "fpu": {
+    "links": false,
+    "undefined": [
+     "__udivdi3"
+    ],
+    "rom": [],
+    "accepted": false,
+    "error": "build/firmware-probes/E8.fpu.o: In function `probe':\nbuild/firmware-probes/E8.c:(.text.probe+0x24): undefined reference to `__udivdi3'\nbuild/firmware-probes/E8.c:(.text.probe+0x24): relocation truncated to fit: R_PI32V2_LONG_JUMP_23M2 against undefined symbol `__udivdi3'",
+    "listing": []
+   }
+  },
+  {
+   "id": "S1",
+   "set": 2,
+   "group": "rom",
+   "what": "-4194176",
+   "code": "int probe(int x){ return x == 0 ? -4194176 : x; }",
+   "lint": {},
+   "new": {
+    "base": {
+     "rom": 1
+    },
+    "fpu": {
+     "rom": 1
+    }
+   },
+   "base": {
+    "links": true,
+    "undefined": [],
+    "rom": [
+     "0xffc00080"
+    ],
+    "accepted": false,
+    "error": "",
+    "listing": [
+     "if (r0 != 0) goto 6 <probe+0x8 : 20234e2 >",
+     "r0 = 4290773120 <_data_load+0xFDB89C34 : ffc00080 >",
+     "rts",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop"
+    ]
+   },
+   "fpu": {
+    "links": true,
+    "undefined": [],
+    "rom": [
+     "0xffc00080"
+    ],
+    "accepted": false,
+    "error": "",
+    "listing": [
+     "if (r0 != 0) goto 6 <probe+0x8 : 20234e2 >",
+     "r0 = 4290773120 <_data_load+0xFDB89C34 : ffc00080 >",
+     "rts",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop"
+    ]
+   }
+  },
+  {
+   "id": "S2",
+   "set": 2,
+   "group": "rom",
+   "what": "~0x3FFF7F",
+   "code": "int probe(int x){ return x == 0 ? ~0x3FFF7F : x; }",
+   "lint": {},
+   "new": {
+    "base": {},
+    "fpu": {}
+   },
+   "base": {
+    "links": true,
+    "undefined": [],
+    "rom": [
+     "0xffc00080"
+    ],
+    "accepted": false,
+    "error": "",
+    "listing": [
+     "if (r0 != 0) goto 6 <probe+0x8 : 20234e2 >",
+     "r0 = 4290773120 <_data_load+0xFDB89C34 : ffc00080 >",
+     "rts",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop"
+    ]
+   },
+   "fpu": {
+    "links": true,
+    "undefined": [],
+    "rom": [
+     "0xffc00080"
+    ],
+    "accepted": false,
+    "error": "",
+    "listing": [
+     "if (r0 != 0) goto 6 <probe+0x8 : 20234e2 >",
+     "r0 = 4290773120 <_data_load+0xFDB89C34 : ffc00080 >",
+     "rts",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop",
+     "nop"
+    ]
+   }
+  },
+  {
+   "id": "S3",
+   "set": 2,
+   "group": "rom",
+   "what": "0xFFC00080 in a comment",
+   "code": "int probe(int x){ return x + 1; } /* not 0xFFC00080 */",
+   "lint": {},
+   "new": {
+    "base": {},
+    "fpu": {}
+   },
+   "base": {
+    "links": true,
+    "undefined": [],
+    "rom": [],
+    "accepted": true,
+    "error": "",
+    "listing": [
+     "r0 += 1",
+     "rts",
+     "nop"
+    ]
+   },
+   "fpu": {
+    "links": true,
+    "undefined": [],
+    "rom": [],
+    "accepted": true,
+    "error": "",
+    "listing": [
+     "r0 += 1",
+     "rts",
+     "nop"
+    ]
+   }
+  }
+ ],
+ "replay": {
+  "COQUÍ": {
+   "ref": "8190fc0",
+   "commits": 12,
+   "changes": 27,
+   "added": 2,
+   "fired": 6,
+   "fired_with_new": 0,
+   "findings": 12,
+   "new_findings": 0,
+   "median_chars": 664.5,
+   "max_chars": 672,
+   "files_fired": {
+    "firmware/src/ui.c": 3,
+    "firmware/src/voices.c": 3
+   }
+  },
+  "COLD CASE": {
+   "ref": "7efdb8c",
+   "commits": 29,
+   "changes": 96,
+   "added": 8,
+   "fired": 8,
+   "fired_with_new": 1,
+   "findings": 9,
+   "new_findings": 1,
+   "median_chars": 498.0,
+   "max_chars": 681,
+   "files_fired": {
+    "firmware/src/eng_noir.c": 2,
+    "firmware/src/engines.c": 2,
+    "firmware/src/seq.c": 2,
+    "firmware/src/drums.c": 1,
+    "firmware/src/punch.c": 1
+   }
+  }
+ },
+ "hook": [
+  {
+   "path": "firmware/src/dsp.c",
+   "what": "a firmware source",
+   "fires": true,
+   "says_skipped": false,
+   "valid_json": true
+  },
+  {
+   "path": "firmware/src/dsp_web.c",
+   "what": "a web build file",
+   "fires": false,
+   "says_skipped": false,
+   "valid_json": null
+  },
+  {
+   "path": "firmware/src/host.c",
+   "what": "the host build",
+   "fires": false,
+   "says_skipped": false,
+   "valid_json": null
+  },
+  {
+   "path": "webaudio/firmware/src/dsp.c",
+   "what": "a parent folder named webaudio",
+   "fires": false,
+   "says_skipped": false,
+   "valid_json": null
+  },
+  {
+   "path": "firmware/mi/voice.cc",
+   "what": "C++ in the firmware",
+   "fires": false,
+   "says_skipped": false,
+   "valid_json": null
+  },
+  {
+   "path": "source/src/dsp.c",
+   "what": "firmware not under a firmware folder",
+   "fires": false,
+   "says_skipped": false,
+   "valid_json": null
+  },
+  {
+   "path": "my \"synth\"/firmware/src/dsp.c",
+   "what": "a quotation mark in the path",
+   "fires": false,
+   "says_skipped": false,
+   "valid_json": null
+  },
+  {
+   "path": "my synth/firmware/src/dsp.c",
+   "what": "a space in the path",
+   "fires": true,
+   "says_skipped": false,
+   "valid_json": true
+  }
+ ],
+ "latency": [
+  {
+   "file": "wear.c",
+   "lines": 27,
+   "median_ms": 14.7,
+   "max_ms": 16.5
+  },
+  {
+   "file": "clock.c",
+   "lines": 211,
+   "median_ms": 15.2,
+   "max_ms": 16.6
+  },
+  {
+   "file": "coqui.c",
+   "lines": 2604,
+   "median_ms": 27.3,
+   "max_ms": 32.6
+  }
+ ],
+ "inventory": {
+  "parts": {
+   "agents/firmware-builder.md": {
+    "bytes": 2583,
+    "words": 393,
+    "lines": 50
+   },
+   "commands/firmware-check.md": {
+    "bytes": 995,
+    "words": 135,
+    "lines": 24
+   },
+   "commands/firmware-new.md": {
+    "bytes": 952,
+    "words": 148,
+    "lines": 20
+   },
+   "commands/firmware-phase.md": {
+    "bytes": 1003,
+    "words": 143,
+    "lines": 24
+   },
+   "commands/firmware-release.md": {
+    "bytes": 1007,
+    "words": 141,
+    "lines": 25
+   },
+   "hooks/check-chip-rules.sh": {
+    "bytes": 3395,
+    "words": 490,
+    "lines": 81
+   },
+   "hooks/hooks.json": {
+    "bytes": 278,
+    "words": 23,
+    "lines": 15
+   },
+   "skills/synth-firmware/SKILL.md": {
+    "bytes": 5947,
+    "words": 897,
+    "lines": 110
+   },
+   "skills/synth-firmware/references/chip-rules.md": {
+    "bytes": 3292,
+    "words": 558,
+    "lines": 68
+   },
+   "skills/synth-firmware/references/hub-submission.md": {
+    "bytes": 2622,
+    "words": 351,
+    "lines": 80
+   },
+   "skills/synth-firmware/references/phases.md": {
+    "bytes": 3890,
+    "words": 595,
+    "lines": 89
+   },
+   "skills/synth-firmware/references/toolchain.md": {
+    "bytes": 2680,
+    "words": 384,
+    "lines": 71
+   }
+  },
+  "description_words": 69,
+  "named_files": 27,
+  "missing": []
+ },
+ "phases": [
+  {
+   "mark": "start",
+   "commit": "109764b",
+   "at": "2026-11-05T13:47:32-03:00",
+   "hours": 0.0
+  },
+  {
+   "mark": "3",
+   "commit": "a68908a",
+   "at": "2026-11-05T14:01:41-03:00",
+   "hours": 0.2
+  },
+  {
+   "mark": "4",
+   "commit": "1d34db7",
+   "at": "2026-11-06T08:58:31-03:00",
+   "hours": 19.2
+  },
+  {
+   "mark": "5",
+   "commit": "728f277",
+   "at": "2026-11-06T09:19:14-03:00",
+   "hours": 19.5
+  },
+  {
+   "mark": "6",
+   "commit": "50b6b0e",
+   "at": "2026-11-06T09:40:21-03:00",
+   "hours": 19.9
+  },
+  {
+   "mark": "1.0",
+   "commit": "a9121dc",
+   "at": "2026-11-06T15:58:07-03:00",
+   "hours": 26.2
+  }
+ ],
+ "new": {
+  "version": "0.2.0",
+  "replay": {
+   "COQUÍ": {
+    "ref": "8190fc0",
+    "commits": 12,
+    "changes": 27,
+    "added": 2,
+    "fired": 0,
+    "fired_with_new": 0,
+    "findings": 0,
+    "new_findings": 0,
+    "median_chars": 0,
+    "max_chars": 0,
+    "files_fired": {}
+   },
+   "COLD CASE": {
+    "ref": "7efdb8c",
+    "commits": 29,
+    "changes": 96,
+    "added": 8,
+    "fired": 0,
+    "fired_with_new": 0,
+    "findings": 0,
+    "new_findings": 0,
+    "median_chars": 0,
+    "max_chars": 0,
+    "files_fired": {}
+   }
+  },
+  "hook": [
+   {
+    "path": "firmware/src/dsp.c",
+    "what": "a firmware source",
+    "fires": true,
+    "says_skipped": false,
+    "valid_json": true
+   },
+   {
+    "path": "firmware/src/dsp_web.c",
+    "what": "a web build file",
+    "fires": false,
+    "says_skipped": true,
+    "valid_json": true
+   },
+   {
+    "path": "firmware/src/host.c",
+    "what": "the host build",
+    "fires": false,
+    "says_skipped": true,
+    "valid_json": true
+   },
+   {
+    "path": "webaudio/firmware/src/dsp.c",
+    "what": "a parent folder named webaudio",
+    "fires": true,
+    "says_skipped": false,
+    "valid_json": true
+   },
+   {
+    "path": "firmware/mi/voice.cc",
+    "what": "C++ in the firmware",
+    "fires": true,
+    "says_skipped": false,
+    "valid_json": true
+   },
+   {
+    "path": "source/src/dsp.c",
+    "what": "firmware not under a firmware folder",
+    "fires": false,
+    "says_skipped": false,
+    "valid_json": null
+   },
+   {
+    "path": "my \"synth\"/firmware/src/dsp.c",
+    "what": "a quotation mark in the path",
+    "fires": true,
+    "says_skipped": false,
+    "valid_json": true
+   },
+   {
+    "path": "my synth/firmware/src/dsp.c",
+    "what": "a space in the path",
+    "fires": true,
+    "says_skipped": false,
+    "valid_json": true
+   }
+  ],
+  "latency": [
+   {
+    "file": "wear.c",
+    "lines": 27,
+    "median_ms": 26.1,
+    "max_ms": 41.9
+   },
+   {
+    "file": "clock.c",
+    "lines": 211,
+    "median_ms": 31.5,
+    "max_ms": 33.7
+   },
+   {
+    "file": "coqui.c",
+    "lines": 2604,
+    "median_ms": 106.9,
+    "max_ms": 113.2
+   }
+  ],
+  "lines": 220
+ }
+}

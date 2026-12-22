@@ -204,7 +204,7 @@
   <section class="hero" data-hbg="bg">
     <div class="hero-top">
       <div class="place">M-VAVE FM-1<br>JieLi AC791N<br>Felucca platform</div>
-      <div class="ver">v0.1.0 · GPL-3.0</div>
+      <div class="ver">v0.2.0 · GPL-3.0</div>
     </div>
     <svg class="bigpix" id="heroPix" aria-label="FM-1" role="img"></svg>
     <div class="lbl">Target</div>
@@ -215,7 +215,7 @@
         <span>for the M-VAVE FM-1</span><span>from identity</span>
         <span class="full"><em>synth-firmware</em></span>
         <span>designs the firmware</span><span>to a signed Hub release.</span>
-        <span>and writes the code</span><span>No float, Q15 only,</span>
+        <span>and writes the code</span><span>Fixed point, Q15,</span>
         <span></span><span>audio under 2.9 ms.</span>
       </div>
     </div>
@@ -251,7 +251,7 @@
       <div class="num" data-n="7"><svg></svg><span>phases</span></div>
       <div class="num" data-n="4"><svg></svg><span>commands</span></div>
       <div class="num" data-n="1"><svg></svg><span>lint hook</span></div>
-      <div class="num" data-n="0"><svg></svg><span>floats allowed</span></div>
+      <div class="num" data-n="0"><svg></svg><span>doubles allowed</span></div>
     </div>
 
     <div class="budget">
@@ -295,7 +295,7 @@
           <div class="pat" data-pat="steps" data-a="#7d9dd7" data-b="#aec9e9"></div>
           <div class="body">
             <h3>Chip-rule lint</h3>
-            <p>After an edit to firmware C, it flags <code>float</code>/<code>double</code>, 64-bit division and ROM-range constants early. Advisory — the build is the authority.</p>
+            <p>After an edit to firmware C, it flags <code>double</code>, <code>float</code> without the FPU flags, 64-bit divisors and ROM-range constants early. Advisory — the build is the authority.</p>
             <div class="foot"><span>hook · on every edit</span><span>↗</span></div>
           </div>
         </article>
@@ -331,8 +331,8 @@
     <div class="sec-head"><span class="lbl">Chip rules</span></div>
     <h2 class="h2" style="margin-top:40px"><span class="type">The rules the AC791N enforces</span></h2>
     <div class="tiles">
-      <div class="tile"><div class="sq" data-icon="nofloat" style="background:var(--c1)"></div><h3>No float</h3><div class="role">No FPU, no soft-float</div><div class="talk">[Q15 levels · Q12 gains]</div></div>
-      <div class="tile"><div class="sq" data-icon="div" style="background:var(--c6)"></div><h3>32-bit math</h3><div class="role">No 64-bit / or %</div><div class="talk">[<code>__udivdi3</code> never links]</div></div>
+      <div class="tile"><div class="sq" data-icon="nofloat" style="background:var(--c1)"></div><h3>Fixed point</h3><div class="role">No double; float needs the FPU flags</div><div class="talk">[Q15 levels · Q12 gains]</div></div>
+      <div class="tile"><div class="sq" data-icon="div" style="background:var(--c6)"></div><h3>32-bit divisors</h3><div class="role">64 / 32 is one instruction</div><div class="talk">[64 / 64 needs <code>__udivdi3</code>: no link]</div></div>
       <div class="tile"><div class="sq" data-icon="clock" style="background:var(--c5)"></div><h3>2.9 ms</h3><div class="role">Audio interrupt target</div><div class="talk">[256 frames / 5.8 ms]</div></div>
       <div class="tile"><div class="sq" data-icon="stop" style="background:var(--c4)"></div><h3>Never block</h3><div class="role">No flash, screen or wait</div><div class="talk">[inside app_audio()]</div></div>
       <div class="tile"><div class="sq" data-icon="chip" style="background:var(--c2)"></div><h3>HAL only</h3><div class="role">Registers through hal/</div><div class="talk">[both flash ids accepted]</div></div>
@@ -340,10 +340,10 @@
 
     <div class="codeblock">
       <div class="bar"><span>(chip-rules.md)</span><span>(advisory lint · the build is the authority)</span></div>
-<pre><span class="c-com"># integers only — no FPU, no soft-float</span>
-<span class="c-key">forbid</span>  float, double            <span class="c-com">// → link fails</span>
+<pre><span class="c-com"># fixed point by default — no soft-float</span>
+<span class="c-key">forbid</span>  double at run time       <span class="c-com">// → link fails</span>
 <span class="c-key">use</span>     Q15 levels · Q12 gains · 32-bit phase
-<span class="c-key">forbid</span>  64-bit / and %           <span class="c-com">// no __udivdi3</span>
+<span class="c-key">forbid</span>  64-bit divisors          <span class="c-com">// no __udivdi3; 64 / 32 is fine</span>
 
 <span class="c-com"># the audio interrupt</span>
 <span class="c-key">budget</span>  app_audio() 256 frames / 5.8ms

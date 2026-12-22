@@ -2,17 +2,27 @@
 
 The FM-1 runs a JieLi AC791N with JieLi's own clang (`pi32v2`). Fast enough for a
 lot of synth, but it has habits that cost firmware authors time. The build
-catches most; respect them from the start anyway. These mirror COQUI's
-`docs/RULES.md`.
+catches most; respect them from the start anyway. They started from COQUI's
+`docs/RULES.md`; the ones on floating point and division were corrected after a
+test against the compiler (`docs/paper/`), so they differ from it.
 
-## Integers only
+## Fixed point by default
 
-- **No `float`, no `double`.** No FPU and no libgcc soft-float — the link fails.
-  Fixed point instead: **Q15** (value × 32768) for levels, **Q12** for gains, a
+- **No `double`, ever.** No soft-float library is linked, so any `double` left at
+  run time fails the link (`__muldf3`…). One the compiler folds into an integer
+  constant, `(int)(0.707 * 32768)`, is fine.
+- **`float` only if the build turns the FPU on.** The AC791N has a
+  single-precision FPU, but the GR!MM / COQUI build does not enable it, and there
+  `float` fails the link (`__mulsf3`…). It links when `tools/build.py` compiles
+  with `-mcpu=r3 -mfprev1 -ffp-contract=off`, as COLD CASE does. Write literals
+  with the suffix (`1.5f`): `1.5` is a `double`. Changing the flags is a decision
+  for the user, and the cost has to be measured on the device.
+- Without those flags, use fixed point: **Q15** (value × 32768) for levels, **Q12** for gains, a
   **32-bit phase** for oscillators.
-- **No 64-bit division.** `int64_t` multiply is fine; `a / b` or `a % b` on
-  64-bit values needs `__udivdi3`, which is absent → link fails. Shift, or divide
-  32-bit values.
+- **No 64-bit divisor.** 64 ÷ 32 is one instruction of the chip and is fine:
+  `((uint64_t)1 << 48) / f` with a 32-bit `f`. A divisor that really has 64 bits
+  needs `__udivdi3` / `__divdi3` / `__umoddi3`, which are not linked → link fails.
+  Cast the divisor to 32 bits when it fits, or shift. `int64_t` multiply is fine.
 - **Division by zero does not crash** — it returns a wrong value (the trap is
   off, because the compiler may hoist a division ahead of the test guarding it).
   Test your divisors.

@@ -19,7 +19,7 @@ the phases, the chip rules, and the publishing flow.
 | **Command** `/firmware-phase [n]` | Work the next (or a named) phase. |
 | **Command** `/firmware-check [path]` | Lint the source for chip-rule violations. |
 | **Command** `/firmware-release <X.Y>` | Walk to a signed hub release (stops before anything outward-facing). |
-| **Hook** (PostToolUse) | After an edit to firmware C/H, flags `float`/`double`, 64-bit division, and ROM-range constants early. Advisory, never blocks. |
+| **Hook** (PostToolUse) | After an edit to firmware C/H, flags `double`, `float` when the build has no FPU flags, 64-bit divisors, and ROM-range constants early. Advisory, never blocks. |
 
 ## Install
 
@@ -45,6 +45,13 @@ The skill encodes the FM-1/Felucca *method* at high fidelity: phases, chip
 rules, toolchain, release, hub submission. It does **not** generate the DSP for a
 new sound engine — that stays real engineering. The plugin accelerates the
 skeleton, keeps the constraints, and gets the release right.
+
+## Paper
+
+[A Firmware Method Packaged for a Coding Agent, and a Test of Its Rules](docs/paper/synth-firmware-paper.pdf)
+(PDF, 5 pages) describes the plugin and tests its chip rules against the real JieLi compiler. Two rules of 0.1.0 were
+too broad: 64-bit ÷ 32-bit is one instruction, and `float` links when the build turns the FPU on. 0.2.0 corrects
+them and the linter; `python3 tests/test_lint.py` checks the linter against the compiler's recorded answers.
 
 ## Licence
 

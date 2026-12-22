@@ -3,7 +3,7 @@
   "owner": { "name": "saulofilho" },
   "metadata": {
     "description": "Tools for building M-VAVE FM-1 firmware on the Felucca platform.",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "plugins": [
     {

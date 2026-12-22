@@ -1,5 +1,5 @@
 ---
-description: Lint the firmware source for FM-1 chip-rule violations (float, 64-bit division, etc.).
+description: Lint the firmware source for FM-1 chip-rule violations (float without the FPU, 64-bit divisors, etc.).
 argument-hint: [path, default firmware/src] (optional)
 ---
 
@@ -16,9 +16,10 @@ sh ${CLAUDE_PLUGIN_ROOT}/hooks/check-chip-rules.sh "${ARGUMENTS:-firmware/src}"
 ```
 
 Then review each hit yourself — the grep is a prompt, not a verdict. Confirm for
-each: is it a real `float`/`double`, a genuine 64-bit `/` or `%`, a hardware
+each: is it a real `double`, a `float` in a build without the
+FPU flags, a divisor that really has 64 bits, a hardware
 register touched outside `hal/`, or work that shouldn't be inside `app_audio()`?
 Report the real violations with file:line and a fix, and dismiss the false
-positives (e.g. `float` in a comment, a 32-bit division). Finish by running
+positives (e.g. a `double` the compiler folds into a constant). Finish by running
 `./build.sh` — it is the authority on image/RAM/pool size and ROM-range
 constants.

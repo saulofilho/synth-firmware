@@ -1,0 +1,18 @@
+[
+ {"id":"G1","group":"float","what":"float behind a typedef","code":"typedef float gain_t; gain_t f_g; int probe(int x){ return (int)(f_g * f_g) + x; }"},
+ {"id":"G2","group":"float","what":"the word in a // comment","code":"int probe(int x){ return x + 1; } // was float"},
+ {"id":"G3","group":"float","what":"float declared, never computed","code":"extern float f_a; int probe(int x){ return x + 1; }"},
+ {"id":"G4","group":"float","what":"literal 1e3f","code":"int probe(int x){ return x * 1e3f; }"},
+ {"id":"G5","group":"float","what":"double literal at run time","code":"int probe(int x){ return x * 0.3; }"},
+ {"id":"E1","group":"div64","what":"divisor u32 cast to u64","code":"unsigned f_d; unsigned probe(unsigned x){ return (unsigned)(((uint64_t)x << 16) / (uint64_t)f_d); }"},
+ {"id":"E2","group":"div64","what":"divisor 1000ull","code":"unsigned probe(unsigned x){ return (unsigned)(((uint64_t)x << 16) / 1000ull); }"},
+ {"id":"E3","group":"div64","what":"u64 parameters","code":"unsigned probe(uint64_t n, uint64_t d){ return (unsigned)(n / d); }"},
+ {"id":"E4","group":"div64","what":"u64 struct fields","code":"struct { uint64_t n, d; } f_s;\nunsigned probe(unsigned x){ return (unsigned)(f_s.n / f_s.d) + x; }"},
+ {"id":"E5","group":"div64","what":"divisor (u64 + 1)","code":"uint64_t f_n, f_d;\nunsigned probe(unsigned x){ return (unsigned)(f_n / (f_d + 1)) + x; }"},
+ {"id":"E6","group":"div64","what":"u64 divisor cast to u32","code":"uint64_t f_n, f_d;\nunsigned probe(unsigned x){ return (unsigned)(f_n / (uint32_t)f_d) + x; }"},
+ {"id":"E7","group":"div64","what":"u32 divisor, same name u64 elsewhere","code":"unsigned other(uint64_t d){ return (unsigned)(d >> 7); }\nunsigned probe(unsigned x, unsigned d){ return (unsigned)(((uint64_t)x << 16) / d); }"},
+ {"id":"E8","group":"div64","what":"u64 divisor behind a macro","code":"uint64_t f_n, f_d;\n#define SPAN (f_d - f_n)\nunsigned probe(unsigned x){ return (unsigned)(f_n / SPAN) + x; }"},
+ {"id":"S1","group":"rom","what":"-4194176","code":"int probe(int x){ return x == 0 ? -4194176 : x; }"},
+ {"id":"S2","group":"rom","what":"~0x3FFF7F","code":"int probe(int x){ return x == 0 ? ~0x3FFF7F : x; }"},
+ {"id":"S3","group":"rom","what":"0xFFC00080 in a comment","code":"int probe(int x){ return x + 1; } /* not 0xFFC00080 */"}
+]

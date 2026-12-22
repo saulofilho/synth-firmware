@@ -1,0 +1,278 @@
+{
+ "after": {
+  "s1": {
+   "new": {
+    "accepted": 12,
+    "agree": 24,
+    "false": 0,
+    "hit": 12,
+    "miss": 0,
+    "quiet": 12,
+    "rejected": 12
+   },
+   "old": {
+    "accepted": 12,
+    "agree": 9,
+    "false": 9,
+    "hit": 6,
+    "miss": 6,
+    "quiet": 3,
+    "rejected": 12
+   }
+  },
+  "s2": {
+   "new": {
+    "accepted": 7,
+    "agree": 14,
+    "false": 1,
+    "hit": 8,
+    "miss": 1,
+    "quiet": 6,
+    "rejected": 9
+   },
+   "old": {
+    "accepted": 7,
+    "agree": 5,
+    "false": 4,
+    "hit": 2,
+    "miss": 7,
+    "quiet": 3,
+    "rejected": 9
+   }
+  }
+ },
+ "all_probes": 40,
+ "base": {
+  "accepted": 12,
+  "false": 9,
+  "hit": 6,
+  "miss": 6,
+  "quiet": 3,
+  "rejected": 12
+ },
+ "both": {
+  "changes": 123,
+  "commits": 41,
+  "findings": 21,
+  "fired": 14,
+  "fired_with_new": 1,
+  "new_findings": 1
+ },
+ "fpu": {
+  "accepted": 15,
+  "false": 10,
+  "hit": 5,
+  "miss": 4,
+  "quiet": 5,
+  "rejected": 9
+ },
+ "hours": {
+  "1_0": 26.2,
+  "3": 0.2,
+  "4": 19.2,
+  "5": 19.5,
+  "6": 19.9,
+  "start": 0.0
+ },
+ "large": {
+  "file": "coqui.c",
+  "lines": 2604,
+  "max_ms": 32.6,
+  "median_ms": 27.3
+ },
+ "lat": [
+  {
+   "file": "wear.c",
+   "lines": 27,
+   "max_ms": 16.5,
+   "median_ms": 14.7
+  },
+  {
+   "file": "clock.c",
+   "lines": 211,
+   "max_ms": 16.6,
+   "median_ms": 15.2
+  },
+  {
+   "file": "coqui.c",
+   "lines": 2604,
+   "max_ms": 32.6,
+   "median_ms": 27.3
+  }
+ ],
+ "missing": 0,
+ "named": 27,
+ "new": {
+  "fired": 0,
+  "fpu_agree": 39,
+  "large": {
+   "file": "coqui.c",
+   "lines": 2604,
+   "max_ms": 113.2,
+   "median_ms": 106.9
+  },
+  "lines": 220,
+  "small": {
+   "file": "wear.c",
+   "lines": 27,
+   "max_ms": 41.9,
+   "median_ms": 26.1
+  },
+  "trees": {
+   "cold": 2,
+   "coqui": 0,
+   "grimm": 0
+  },
+  "version": "0.2.0"
+ },
+ "plugin": "9f5f3ab",
+ "probes": 24,
+ "probes2": 16,
+ "ratio": 4,
+ "replay": {
+  "cold": {
+   "added": 8,
+   "changes": 96,
+   "commits": 29,
+   "files_fired": {
+    "firmware/src/drums.c": 1,
+    "firmware/src/eng_noir.c": 2,
+    "firmware/src/engines.c": 2,
+    "firmware/src/punch.c": 1,
+    "firmware/src/seq.c": 2
+   },
+   "findings": 9,
+   "fired": 8,
+   "fired_with_new": 1,
+   "max_chars": 681,
+   "median_chars": 498.0,
+   "new_findings": 1,
+   "ref": "7efdb8c"
+  },
+  "coqui": {
+   "added": 2,
+   "changes": 27,
+   "commits": 12,
+   "files_fired": {
+    "firmware/src/ui.c": 3,
+    "firmware/src/voices.c": 3
+   },
+   "findings": 12,
+   "fired": 6,
+   "fired_with_new": 0,
+   "max_chars": 672,
+   "median_chars": 664.5,
+   "new_findings": 0,
+   "ref": "8190fc0"
+  }
+ },
+ "small": {
+  "file": "wear.c",
+  "lines": 27,
+  "max_ms": 16.5,
+  "median_ms": 14.7
+ },
+ "tree": {
+  "cold": {
+   "all_s": "1,899",
+   "budget": {
+    "image": 429000,
+    "pool": 327808,
+    "pool_max": 344064,
+    "ram": 94904,
+    "ram_max": 98304
+   },
+   "build_exit": 0,
+   "build_s": 19.1,
+   "calls_udivdi3": false,
+   "commit": "e2b7fc2",
+   "d": 32,
+   "div64_by_32": 31,
+   "f": 1867,
+   "f_s": "1,867",
+   "files": 203,
+   "files_with_findings": 106,
+   "findings": {
+    "div64": 32,
+    "float": 1867
+   },
+   "findings_new": {
+    "float": 2
+   },
+   "fpu_flags": true,
+   "lines": 55551,
+   "lines_s": "55,551",
+   "pool_pct": 95.3,
+   "ram_pct": 96.5,
+   "ref": "v1.0"
+  },
+  "coqui": {
+   "all_s": "21",
+   "budget": {
+    "image": 486172,
+    "pool": 342424,
+    "pool_max": 344064,
+    "ram": 86600,
+    "ram_max": 98304
+   },
+   "build_exit": 0,
+   "build_s": 12.3,
+   "calls_udivdi3": false,
+   "commit": "8190fc0",
+   "d": 21,
+   "div64_by_32": 22,
+   "f": 0,
+   "f_s": "0",
+   "files": 73,
+   "files_with_findings": 6,
+   "findings": {
+    "div64": 21
+   },
+   "findings_new": {},
+   "fpu_flags": false,
+   "lines": 29281,
+   "lines_s": "29,281",
+   "pool_pct": 99.5,
+   "ram_pct": 88.1,
+   "ref": "8190fc0"
+  },
+  "grimm": {
+   "all_s": "22",
+   "budget": {
+    "image": 506108,
+    "pool": 342392,
+    "pool_max": 344064,
+    "ram": 87928,
+    "ram_max": 98304
+   },
+   "build_exit": 0,
+   "build_s": 12.5,
+   "calls_udivdi3": false,
+   "commit": "b519acb",
+   "d": 22,
+   "div64_by_32": 22,
+   "f": 0,
+   "f_s": "0",
+   "files": 72,
+   "files_with_findings": 7,
+   "findings": {
+    "div64": 22
+   },
+   "findings_new": {},
+   "fpu_flags": false,
+   "lines": 28823,
+   "lines_s": "28,823",
+   "pool_pct": 99.5,
+   "ram_pct": 89.4,
+   "ref": "v2.0.2"
+  }
+ },
+ "words": {
+  "agent": 393,
+  "commands": 567,
+  "description": 69,
+  "hook_lines": 81,
+  "refs": 1888,
+  "skill": 897
+ }
+}

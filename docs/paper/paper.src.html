@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paper-style" content="acm">
+<title>synth-firmware: A Firmware Method Packaged for a Coding Agent, and a Test of Its Rules</title>
+<link rel="stylesheet" href="paper.css">
+<link rel="stylesheet" href="local.css">
+</head>
+<body>
+<article>
+<header>
+  <h1>synth-firmware: A Firmware Method Packaged for a Coding Agent, and a Test of Its Rules</h1>
+  <p class="byline">saulofilho<br><a href="https://github.com/saulofilho/synth-firmware">github.com/saulofilho/synth-firmware</a></p>
+  <p class="pdf-link"><a href="synth-firmware-paper.pdf">PDF</a></p>
+</header>
+
+<section class="abstract">
+  <h2>Abstract</h2>
+  <p>synth-firmware is a Claude Code plugin that packages one way of building firmware for the M-VAVE FM-1, a small groovebox with a JieLi AC791N chip. It was written the day after its author finished COQUÍ, a firmware for that device, and it holds what the work taught: an order of seven phases, the rules of the chip, the toolchain and the steps to a signed release. A skill carries the text, four commands and a subagent start the work, and a hook checks each edited C file against three of the rules. Agents tend to follow such text, true or not, so we tested the rules against the compiler. We passed {{probes}} small functions through the plugin's linter and through the real toolchain, linked into COQUÍ. The linter flagged {{base.hit}} of the {{base.rejected}} that the build rejects and {{base.false}} of the {{base.accepted}} that it accepts. Two rules proved too broad. The chip divides 64 bits by 32 in hardware, and COQUÍ, which the plugin takes as its model, does so in shipped code. The chip also has a single-precision floating-point unit, which a later firmware uses. We corrected the rules and the linter, which now agrees with the build on {{after.s1.new.agree}} of the {{probes}} functions and on {{after.s2.new.agree}} of {{probes2}} new ones, and we argue that a packaged method should carry the test that would prove it wrong.</p>
+  <p class="keywords"><b>Keywords:</b> coding agents, agent skills, firmware, embedded audio, static analysis, fixed point.</p>
+</section>
+
+<div class="body">
+<h2>Introduction</h2>
+<p>The FM-1 is a pocket groovebox whose owners write their own firmware for it. Most of these firmwares are forks of a shared base, and they are published on a common catalogue, the Firmware Hub [@hub2026]. The work has little to do with ordinary application code. The sound of 256 frames must be ready in 5.8 ms, the program is built by the chip maker's own compiler with no C library, and a release must be tried on a real device before it is submitted. A newcomer, human or not, loses time to the same few traps.</p>
+<p>COQUÍ, a Latin and Caribbean groovebox [@coqui2026], went through all of this between 5 and 6 November 2026. synth-firmware was committed on 7 November. It takes the method out of that project and puts it where a coding agent will read it, so that the next firmware can start from the lessons and not from the mistakes.</p>
+<p>Packaging a method this way raises a question that a README does not. Gloaguen et al. compared coding agents with and without repository context files and found that agents follow the instructions in them well, that task success does not generally improve, and that cost rises by over 20% on average [@gloaguen2026]. If instructions are followed, a wrong instruction is followed too. The rules in synth-firmware were written as absolutes: no floating point, no 64-bit division. This paper describes the plugin and then asks whether those sentences are true.</p>
+<p>It makes these contributions:</p>
+<ul>
+  <li>a description of a complete embedded method as an agent plugin, with the build as the authority and the user as the gate to the outside (Sections 2 and 3);</li>
+  <li>a test of its linter on {{probes}} probes against the real compiler, linker and build checks (Section 4);</li>
+  <li>a run of the same linter over three released firmwares, and of its hook over {{both.changes}} file changes from two histories (Section 5);</li>
+  <li>corrected rules, and a new linter measured by the same script (Sections 6 and 7).</li>
+</ul>
+
+<h2>The Plugin</h2>
+<p>Sections 2 to 6 describe and measure version 0.1.0; Section 7 has the repaired one. [#fig-overview] shows the parts and [#tab-parts] their size. All of it is Markdown, apart from one shell script and the JSON that registers it.</p>
+<table id="tab-parts">
+  <caption>The parts of the plugin, version 0.1.0.</caption>
+  <thead><tr><th class="l">Part</th><th>Words</th><th class="l">Read when</th></tr></thead>
+  <tbody>
+    <tr><td class="l">Skill description</td><td>{{words.description}}</td><td class="l">in every session</td></tr>
+    <tr><td class="l">Skill body</td><td>{{words.skill}}</td><td class="l">the task matches</td></tr>
+    <tr><td class="l">Four references</td><td>{{words.refs}}</td><td class="l">the body sends the agent there</td></tr>
+    <tr><td class="l">Four commands</td><td>{{words.commands}}</td><td class="l">the user types one</td></tr>
+    <tr><td class="l">Subagent</td><td>{{words.agent}}</td><td class="l">work is delegated to it</td></tr>
+  </tbody>
+</table>
+<h3>Skill</h3>
+<p>A skill is a folder with a Markdown file. Its description stays in the agent's context, the body is loaded when the skill is used, and further files are read when needed [@skills2026]. synth-firmware uses the three levels as intended: the body has the phase table, the rules that bite most often and the order of a release, and points to one reference each for phases, chip rules, toolchain and submission.</p>
+<p>The body also names its limit. It says that the plugin does not write the signal processing of a new engine, which "stays real engineering" in the words of the README. In place of generated code it points to COQUÍ for concrete files. We checked those pointers: the plugin's text names {{named}} files by path, and all of them exist in COQUÍ's repository.</p>
+<figure id="fig-overview" class="wide">
+  <img src="fig/overview.svg" alt="The plugin's skill, commands and hook feed a coding agent, which edits a firmware tree; build.sh returns reasons; the device and the release lie behind a line that only the user crosses.">
+  <figcaption>The plugin (shaded) and what surrounds it. The hook only advises; the build decides. What lies to the right of the dashed line waits for the user.</figcaption>
+</figure>
+<h3>Commands and Subagent</h3>
+<p>The four commands are entry points to the method. <code>/firmware-new</code> takes a theme and must settle five decisions with the user before any code: base, mood, scope, identity and repository. <code>/firmware-phase</code> does the next phase, <code>/firmware-check</code> runs the linter over a tree and <code>/firmware-release</code> prepares a version. The <code>firmware-builder</code> subagent can be given a phase or an engine. It must build and run the host tests after each change, and paste the result.</p>
+<h3>Hook</h3>
+<p>The hook is one shell script of {{words.hook_lines}} lines around an <code>awk</code> program. Claude Code runs it after each edit; if the file is C source under a firmware folder, the script removes comments, tests every line against three patterns and returns what it found as text that is added to the agent's context [@hooks2026]. The patterns are the words <code>float</code> and <code>double</code>; a 64-bit type name on the same line as <code>/</code> or <code>%</code>; and a constant that begins with <code>0xFFC</code>, where the chip's ROM is. The same script serves <code>/firmware-check</code>.</p>
+<p>It exits with success whatever it finds, and every message says that the build is the authority. A linter inside an agent's editing loop is an established idea: SWE-agent made one part of its edit command [@yang2024]. The difference is that here a finding never undoes the edit.</p>
+
+<h2>The Method</h2>
+<h3>Phases</h3>
+<p>The method orders the work so that each phase stands on one that builds ([#tab-phases]). The order puts identity before sound for a practical reason: a fork that keeps its parent's save format can read the parent's data as its own.</p>
+<p>The times in the table are those of commits and say nothing about hours worked. The first commit already held the identity and the percussion engine, so the history cannot show the order of the first three phases. For the rest, it agrees with the plan.</p>
+<table id="tab-phases">
+  <caption>The seven phases, and when COQUÍ's history records each, in hours after its first commit.</caption>
+  <thead><tr><th class="l">Phase</th><th class="l">Delivers</th><th>Hours</th></tr></thead>
+  <tbody>
+    <tr><td class="l">0 Environment</td><td class="l">the unmodified base builds</td><td>before</td></tr>
+    <tr><td class="l">1 Identity</td><td class="l">name, id, save tags, boot screen</td><td>{{hours.start}}</td></tr>
+    <tr><td class="l">2 Engine</td><td class="l">voices, with measured cost</td><td>{{hours.start}}</td></tr>
+    <tr><td class="l">3 Patterns</td><td class="l">grooves, web page, emulator</td><td>{{hours.3}}</td></tr>
+    <tr><td class="l">4 Melodic</td><td class="l">bass and harmony lines</td><td>{{hours.4}}</td></tr>
+    <tr><td class="l">5 Mood</td><td class="l">generator, ambience, idle screen</td><td>{{hours.5}}</td></tr>
+    <tr><td class="l">6 Release</td><td class="l">workflow, test script</td><td>{{hours.6}}</td></tr>
+    <tr><td class="l">Version 1.0</td><td class="l">tested on a device</td><td>{{hours.1_0}}</td></tr>
+  </tbody>
+</table>
+<h3>Budgets</h3>
+<p>The method asks for the base's use of flash, RAM and audio memory to be written down before anything changes, and warns that the pool of audio buffers is the tight one. The builds of Section 5 confirm the warning: COQUÍ uses {{tree.coqui.pool_pct}}% of the pool and {{tree.coqui.ram_pct}}% of the RAM. The method's advice follows from this. Synthesise voices, since samples need memory that is not there, and remove an engine before adding one.</p>
+<p>For time, the target is 2.9 ms, half the block. COQUÍ's own test record gives a peak of 47.3% of the block on a real FM-1 in the heaviest scene its author could build, or 2.74 ms. We quote that record and did not repeat it.</p>
+<h3>Gates</h3>
+<p>Pushing, tagging, turning on a web page, sending the submission email and writing to a physical device are reserved for the user, and the release command stops before them and lists what is left. These gates are sentences. The subagent has a shell, and no hook refuses a <code>git push</code>; what holds the line is the agent's compliance and whatever permissions the user has set.</p>
+
+<h2>Testing the Rules</h2>
+<h3>Method</h3>
+<p>We wrote {{probes}} probes, each a function of one or two lines: eight on floating point, ten on 64-bit division and six on ROM-range constants. Each was given to the plugin's linter, unchanged, at commit <code>{{plugin}}</code>. It was then compiled with the JieLi compiler and COQUÍ's own flags, linked with COQUÍ's objects and linker script, and disassembled to apply the ROM test that COQUÍ's build applies. The build accepts a probe if it links and loads no address in the ROM. We repeated this with the three flags that turn on the floating-point unit (Section 4.3).</p>
+<p>The probes were chosen to reach the edges of each rule. Their counts show what kinds of error exist and are not error rates.</p>
+<figure id="fig-probes">
+  <img src="fig/probes.svg" alt="Table of 24 probes with the linter's answer and the build's answer with and without the FPU flags.">
+  <figcaption>Every probe, with the linter's answer and the build's. A useful linter would be shaded where the build column is.</figcaption>
+</figure>
+<h3>Division</h3>
+<p>[#fig-probes] has the results. Of the {{base.rejected}} probes that the build rejects, the linter flagged {{base.hit}}; of the {{base.accepted}} that it accepts, it flagged {{base.false}}. The largest group of false alarms is 64-bit division, and there the pattern is faithful to the rule. It is the rule that is wrong. The plugin says that <code>a / b</code> on 64-bit values needs the library routine <code>__udivdi3</code>, which the firmware does not link. That holds when the divisor has 64 bits (D5 to D9). When it has 32 bits (D1 to D4), the compiler emits one instruction:</p>
+<pre>r1_r0 &lt;&lt;= 16
+r1_r0 = r1_r0 / r2 (u)</pre>
+<p>This is not an obscure case. In fixed-point audio code a reciprocal is naturally a 64-bit constant over a 32-bit value. COQUÍ's compiled image contains {{tree.coqui.div64_by_32}} such instructions, and one of the source lines carries the comment "64 / 32: the chip's divide". That comment is already in the first public commit of GR!MM, the firmware COQUÍ was forked from. The rule was copied from a document in the same repository as the code that contradicts it.</p>
+<p>The linter also misses real cases. It wants the type and the operator on one line, so a division of two variables declared elsewhere passes (D8, D9).</p>
+<h3>Floating Point</h3>
+<p>The rule gives its reason as "no FPU". With COQUÍ's flags the result is as described: a product of two floats needs <code>__mulsf3</code> and does not link. But the chip maker's own SDK compiles its example applications with <code>-mcpu=r3 -mfprev1</code>, and with those flags the same function links with no library routine. The unit is single precision only; <code>double</code> still fails (F2). So the rule is true of a build configuration and was written as a fact about the chip.</p>
+<p>The linter's own errors here are lexical. It misses a literal such as <code>1.5f</code> when no type is named (F3). Its comment remover is greedy, so code between two comments on one line is deleted along with them (F6). It flags the word in a string (F7) and in a block comment whose lines do not start with an asterisk (F8). It also flags a <code>double</code> that the compiler folds into an integer constant (F4), which costs nothing at run time.</p>
+<h3>ROM Constants</h3>
+<p>The build rejects any constant in the range of the chip's ROM, because it cannot tell one from an address. The reference warns that <code>-32767 &lt;&lt; 7</code> is such a value. The linter cannot see it, since the digits are never written (R3, as a product), and it also misses the same constant in lower case (R2). It does flag <code style="white-space:nowrap;hyphens:none">0xFFC12</code>, a harmless five-digit number (R5). The build catches all of the real ones.</p>
+
+<h2>Running It on Released Firmware</h2>
+<h3>Three Trees</h3>
+<p>We took three released firmwares from their repositories, built each from a clean copy with the real toolchain and ran the linter on its <code>firmware</code> folder ([#tab-trees]). GR!MM 2.0.2 is COQUÍ's parent. COLD CASE 1.0 is a later firmware by the author of the plugin, on a different base. All three built and passed their checks.</p>
+<table id="tab-trees">
+  <caption>The linter on three firmwares that build. RAM and pool are shares of the limit that each build enforces or reports.</caption>
+  <thead><tr><th class="l"></th><th>GR!MM</th><th>COQUÍ</th><th>COLD CASE</th></tr></thead>
+  <tbody>
+    <tr><td class="l">C files</td><td>{{tree.grimm.files}}</td><td>{{tree.coqui.files}}</td><td>{{tree.cold.files}}</td></tr>
+    <tr><td class="l">Lines</td><td>{{tree.grimm.lines_s}}</td><td>{{tree.coqui.lines_s}}</td><td>{{tree.cold.lines_s}}</td></tr>
+    <tr><td class="l">Flagged, division</td><td>{{tree.grimm.d}}</td><td>{{tree.coqui.d}}</td><td>{{tree.cold.d}}</td></tr>
+    <tr><td class="l">Flagged, float</td><td>{{tree.grimm.f}}</td><td>{{tree.coqui.f}}</td><td>{{tree.cold.f_s}}</td></tr>
+    <tr><td class="l">64/32 divides in image</td><td>{{tree.grimm.div64_by_32}}</td><td>{{tree.coqui.div64_by_32}}</td><td>{{tree.cold.div64_by_32}}</td></tr>
+    <tr><td class="l">FPU flags</td><td>no</td><td>no</td><td>yes</td></tr>
+    <tr><td class="l">RAM used</td><td>{{tree.grimm.ram_pct}}%</td><td>{{tree.coqui.ram_pct}}%</td><td>{{tree.cold.ram_pct}}%</td></tr>
+    <tr><td class="l">Pool used</td><td>{{tree.grimm.pool_pct}}%</td><td>{{tree.coqui.pool_pct}}%</td><td>{{tree.cold.pool_pct}}%</td></tr>
+  </tbody>
+</table>
+<p>On COQUÍ, the plugin's reference implementation, the linter reports {{tree.coqui.d}} violations, and since the tree builds none of them is one. We read the lines: 18 divide 64 bits by 32, and three have only a 32-bit or constant division beside a 64-bit product. No image calls a 64-bit division routine.</p>
+<p>COLD CASE shows the second rule failing in practice. Its build turns on the floating-point unit for a bass synthesiser ported in <code>float</code>, and the linter reports {{tree.cold.f_s}} lines, many of them in third-party C++ headers. An agent told by the plugin that such code cannot link would have been told wrong.</p>
+<h3>Two Histories</h3>
+<p>The hook reads whole files, so it repeats old findings each time a file is touched. To see how often it would speak, we replayed it on the histories of COQUÍ and COLD CASE: every C file added or modified by a commit after the first, {{both.changes}} changes in {{both.commits}} commits. A commit is a coarse stand-in for an agent's edits, which are smaller and more numerous.</p>
+<table id="tab-hook">
+  <caption>Where the hook looks. Each file contains a <code>float</code>.</caption>
+  <thead><tr><th class="l">File</th><th class="l">Answer</th><th class="l">As intended</th></tr></thead>
+  <tbody>
+    <tr><td class="l"><code>firmware/src/dsp.c</code></td><td class="l">flags</td><td class="l">yes</td></tr>
+    <tr><td class="l"><code>my synth/firmware/src/dsp.c</code></td><td class="l">flags</td><td class="l">yes</td></tr>
+    <tr><td class="l"><code>firmware/src/dsp_web.c</code></td><td class="l">silent</td><td class="l">yes</td></tr>
+    <tr><td class="l"><code>firmware/src/host.c</code></td><td class="l">silent</td><td class="l">yes</td></tr>
+    <tr><td class="l"><code>webaudio/firmware/src/dsp.c</code></td><td class="l">silent</td><td class="l">no</td></tr>
+    <tr><td class="l"><code>my "synth"/firmware/src/dsp.c</code></td><td class="l">silent</td><td class="l">no</td></tr>
+    <tr><td class="l"><code>firmware/mi/voice.cc</code></td><td class="l">silent</td><td class="l">no</td></tr>
+  </tbody>
+</table>
+<p>The hook fired on {{both.fired}} of the changes, with {{both.findings}} findings. Only {{both.new_findings}} finding was on a line that the change had introduced. It was a 64-bit product divided by a 32-bit sum, in COLD CASE's band engine, and it is in the version that builds and shipped. In these two histories the hook would have reported no real violation. That does not show it is useless: code that failed to link was presumably repaired before it was committed, and the histories cannot show it.</p>
+<h3>Reach and Cost</h3>
+<p>[#tab-hook] lists files for which the hook should or should not speak, each holding a real <code>float</code>. It skips any path that contains <code>web</code>, meant for the browser build, and so also skips a whole project kept in a folder called <code>webaudio</code>. It does not read C++, of which COLD CASE has 39 source files. A quotation mark in the path silences it. In each case it fails without a word, which an agent cannot tell from approval.</p>
+<p>Its cost is small. On COQUÍ's shortest source file ({{small.lines}} lines) the median of 30 runs was {{small.median_ms}} ms, and on the longest ({{large.lines}} lines) {{large.median_ms}} ms, on the author's laptop. The full build that the hook is meant to anticipate took {{tree.coqui.build_s}} s there, with the compiler in an emulated container.</p>
+
+<h2>What the Rules Should Say</h2>
+<p>[#tab-rules] gives wording that agrees with the probes. The changes are small. The rule on floating point now depends on how the firmware is built, and the one on division names the operand that matters.</p>
+<p>For the linter, a better source of truth is close at hand. The object file of a single compiled source already lists the routines it lacks, so a check for <code>__udivdi3</code> or <code>__mulsf3</code> there would have none of the lexical errors of Section 4. It needs the toolchain, and the hook must also run where there is none, so we kept to patterns and made them better (Section 7).</p>
+<table id="tab-rules">
+  <caption>Rules as shipped in 0.1.0, and as the measurements support them.</caption>
+  <thead><tr><th class="l">As shipped</th><th class="l">As measured</th></tr></thead>
+  <tbody>
+    <tr><td class="l">No 64-bit division; the link fails.</td><td class="l">No 64-bit <i>divisor</i>. 64 / 32 is one instruction: cast the divisor to 32 bits.</td></tr>
+    <tr><td class="l">No <code>float</code>, no <code>double</code>: no FPU.</td><td class="l">No <code>double</code> at run time. <code>float</code> only if <code>tools/build.py</code> passes <code>-mfprev1</code>; the GR!MM base does not.</td></tr>
+    <tr><td class="l">No constant in the ROM range.</td><td class="l">Unchanged. Only the build can check it.</td></tr>
+  </tbody>
+</table>
+<p>Engler et al. found errors in systems code by treating the code as a statement of what its authors believe and looking for contradictions [@engler2001]. The same reading works in reverse on a rule file. COQUÍ's code believed that 64 / 32 was allowed, {{tree.coqui.div64_by_32}} instructions deep, while its rules said otherwise. Running the linter once on the reference implementation, before the first release, would have shown it.</p>
+<p>False alarms are not free, even as advice. Developers name them among the reasons they do not use static analysis [@johnson2013], and builders of such tools report that users who meet too many of them stop trusting the rest [@bessey2010; @sadowski2018]. An agent may err the other way and obey. Replacing a one-instruction divide with a loop of shifts to satisfy an advisory message would make the audio path slower for nothing. We have not observed this, and it is the failure we would look for first.</p>
+
+<h2>The Repair</h2>
+<p>Version {{new.version}} has the rules of [#tab-rules] in every place that stated the old ones, and a new linter. It is still a shell script around <code>awk</code>, now of {{new.lines}} lines. It reads comments and strings character by character. It keeps the names that a file declares with 64 bits, by scope, and looks only at the divisor. It reads <code>build.py</code> to learn whether the FPU is on, and works out simple products and shifts of constants. The hook now reads C++, looks for <code>web</code> only below the firmware folder, and says so when it skips a file.</p>
+<p>The new linter was written with the first {{probes}} probes in view, so agreement with them proves little. Before writing it we wrote {{probes2}} more. They come from the same hand and are not an independent test, but the code was not fitted to them. [#tab-after] compares the two versions.</p>
+<table id="tab-after">
+  <caption>The two linters against the build with COQUÍ's flags, and on the released trees.</caption>
+  <thead><tr><th class="l"></th><th>0.1.0</th><th>{{new.version}}</th></tr></thead>
+  <tbody>
+    <tr><td class="l">First {{probes}} probes: missed</td><td>{{after.s1.old.miss}}</td><td>{{after.s1.new.miss}}</td></tr>
+    <tr><td class="l">First {{probes}} probes: false alarms</td><td>{{after.s1.old.false}}</td><td>{{after.s1.new.false}}</td></tr>
+    <tr><td class="l">Second {{probes2}} probes: missed</td><td>{{after.s2.old.miss}}</td><td>{{after.s2.new.miss}}</td></tr>
+    <tr><td class="l">Second {{probes2}} probes: false alarms</td><td>{{after.s2.old.false}}</td><td>{{after.s2.new.false}}</td></tr>
+    <tr><td class="l">Lines flagged in GR!MM</td><td>{{tree.grimm.d}}</td><td>{{new.trees.grimm}}</td></tr>
+    <tr><td class="l">Lines flagged in COQUÍ</td><td>{{tree.coqui.d}}</td><td>{{new.trees.coqui}}</td></tr>
+    <tr><td class="l">Lines flagged in COLD CASE</td><td>{{tree.cold.all_s}}</td><td>{{new.trees.cold}}</td></tr>
+    <tr><td class="l">Changes that fire the hook, of {{both.changes}}</td><td>{{both.fired}}</td><td>{{new.fired}}</td></tr>
+    <tr><td class="l">Hook on {{large.lines}} lines, ms</td><td>{{large.median_ms}}</td><td>{{new.large.median_ms}}</td></tr>
+  </tbody>
+</table>
+<p>Two probes still fail. A <code>float</code> that is declared and never computed is flagged, and <code>~0x3FFF7F</code>, which the compiler turns into a ROM address, is missed. The two lines left in COLD CASE are constants written as <code>double</code> and stored in a <code>float</code>. The larger limit is by design: the linter reads one file, and a 64-bit variable declared in another is unknown to it. The build remains the authority. The price is time, about {{ratio}} times as much on the longest file, still far below that of a build.</p>
+<p>The compiler's answers to all {{all_probes}} probes are stored in the repository, and the plugin's own test compares the linter with them. It needs no toolchain.</p>
+
+<h2>Limitations and Future Work</h2>
+<p>We did not measure whether an agent builds better firmware with the plugin than without it. That needs the same tasks run both ways, several times each, and the result on context files [@gloaguen2026] is a reason not to assume the answer. Nor do we know of a firmware built from start to finish with the plugin's commands: COQUÍ came before it, and COLD CASE's repository does not mention it.</p>
+<p>We wrote the probes after reading the linter, and the three firmwares share one platform. Three rules were tested because the linter covers three. The rules on interrupts, shared variables and the flash were not tested, and neither was the claim that a division by zero does not trap. The link test shows that floating-point code builds. It says nothing of its speed or its behaviour in an interrupt.</p>
+<p>The next step is the comparison of agents with and without the plugin. The rules that no linter covers deserve the same treatment as these three, starting with those that a test on the device could refute.</p>
+
+<h2>Conclusion</h2>
+<p>synth-firmware shows that a whole embedded method fits in a few Markdown files and one script: a page that is read when needed, an order of work, a build that decides and a user who holds the keys. Its phases and file pointers matched the project they came from. Two of the three rules we tested were too broad, and for one of them the evidence had been in the reference code all along. A method written for an agent will be taken at its word, so it is worth shipping the test with the word. This one now does.</p>
+
+<h2 class="nonum">References</h2>
+<ol class="refs"></ol>
+
+<div class="repro">
+  <p><b>Reproducing this paper.</b> In <code>docs/paper</code>: <code>python3 experiments.py</code> (Python with Pillow, Docker, the JieLi toolchain and SDK, and clones of <code>coqui-fm1</code>, <code>riddim-fm1</code> and <code>cold-case-fm1</code> beside this repository) writes <code>data/measurements.json</code>; <code>make</code> draws the figures, prints the PDF and checks its numbers. The probes are in <code>probes.json</code> and <code>probes-2.json</code>; <code>python3 tests/test_lint.py</code>, from the root, checks the linter against the recorded answers.</p>
+</div>
+</div>
+</article>
+</body>
+</html>

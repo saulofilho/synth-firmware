@@ -21,8 +21,8 @@ load it and its references (`phases.md`, `chip-rules.md`, `toolchain.md`,
 1. **Orient first.** Read the repo's `PLAN.md`, `docs/RULES.md`, and the relevant
    `firmware/src/*.c` before changing anything. Find which phase the project is
    in. Never skip ahead of a phase whose predecessor doesn't build.
-2. **Respect the chip.** Integers only (Q15/Q12, 32-bit phase), no 64-bit
-   division, no float. Keep `app_audio()` under 2.9 ms; do per-block work, not
+2. **Respect the chip.** Fixed point (Q15/Q12, 32-bit phase); no `double`;
+   `float` only if the build passes `-mfprev1`; no 64-bit divisor (64 / 32 is fine). Keep `app_audio()` under 2.9 ms; do per-block work, not
    per-frame. No flash/screen/wait in audio. Hardware only through `hal/`. A
    disabled feature must cost zero CPU.
 3. **Build and test every change.** `./build.sh`, then `sh tests/run_host.sh`.

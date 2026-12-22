@@ -1,0 +1,396 @@
+[
+ {
+  "id": "johnson2013",
+  "type": "paper-conference",
+  "title": "Why Don't Software Developers Use Static Analysis Tools to Find Bugs?",
+  "author": [
+   {
+    "family": "Johnson",
+    "given": "Brittany"
+   },
+   {
+    "family": "Song",
+    "given": "Yoonki"
+   },
+   {
+    "family": "Murphy-Hill",
+    "given": "Emerson"
+   },
+   {
+    "family": "Bowdidge",
+    "given": "Robert"
+   }
+  ],
+  "container-title": "Proceedings of the 35th International Conference on Software Engineering (ICSE '13)",
+  "publisher": "IEEE",
+  "page": "672-681",
+  "issued": {
+   "date-parts": [
+    [
+     2013,
+     5
+    ]
+   ]
+  },
+  "DOI": "10.1109/icse.2013.6606613"
+ },
+ {
+  "id": "sadowski2018",
+  "type": "article-journal",
+  "title": "Lessons from Building Static Analysis Tools at Google",
+  "author": [
+   {
+    "family": "Sadowski",
+    "given": "Caitlin"
+   },
+   {
+    "family": "Aftandilian",
+    "given": "Edward"
+   },
+   {
+    "family": "Eagle",
+    "given": "Alex"
+   },
+   {
+    "family": "Miller-Cushon",
+    "given": "Liam"
+   },
+   {
+    "family": "Jaspan",
+    "given": "Ciera"
+   }
+  ],
+  "container-title": "Communications of the ACM",
+  "publisher": "Association for Computing Machinery (ACM)",
+  "volume": "61",
+  "issue": "4",
+  "page": "58-66",
+  "issued": {
+   "date-parts": [
+    [
+     2018,
+     3,
+     26
+    ]
+   ]
+  },
+  "DOI": "10.1145/3188720",
+  "ISSN": [
+   "0001-0782",
+   "1557-7317"
+  ]
+ },
+ {
+  "id": "bessey2010",
+  "type": "article-journal",
+  "title": "A Few Billion Lines of Code Later: Using Static Analysis to Find Bugs in the Real World",
+  "author": [
+   {
+    "family": "Bessey",
+    "given": "Al"
+   },
+   {
+    "family": "Block",
+    "given": "Ken"
+   },
+   {
+    "family": "Chelf",
+    "given": "Ben"
+   },
+   {
+    "family": "Chou",
+    "given": "Andy"
+   },
+   {
+    "family": "Fulton",
+    "given": "Bryan"
+   },
+   {
+    "family": "Hallem",
+    "given": "Seth"
+   },
+   {
+    "family": "Henri-Gros",
+    "given": "Charles"
+   },
+   {
+    "family": "Kamsky",
+    "given": "Asya"
+   },
+   {
+    "family": "McPeak",
+    "given": "Scott"
+   },
+   {
+    "family": "Engler",
+    "given": "Dawson"
+   }
+  ],
+  "container-title": "Communications of the ACM",
+  "publisher": "Association for Computing Machinery (ACM)",
+  "volume": "53",
+  "issue": "2",
+  "page": "66-75",
+  "issued": {
+   "date-parts": [
+    [
+     2010,
+     2
+    ]
+   ]
+  },
+  "DOI": "10.1145/1646353.1646374",
+  "ISSN": [
+   "0001-0782",
+   "1557-7317"
+  ]
+ },
+ {
+  "id": "engler2001",
+  "type": "paper-conference",
+  "title": "Bugs as Deviant Behavior: A General Approach to Inferring Errors in Systems Code",
+  "author": [
+   {
+    "family": "Engler",
+    "given": "Dawson"
+   },
+   {
+    "family": "Chen",
+    "given": "David Yu"
+   },
+   {
+    "family": "Hallem",
+    "given": "Seth"
+   },
+   {
+    "family": "Chou",
+    "given": "Andy"
+   },
+   {
+    "family": "Chelf",
+    "given": "Benjamin"
+   }
+  ],
+  "container-title": "Proceedings of the Eighteenth ACM Symposium on Operating Systems Principles (SOSP '01)",
+  "publisher": "ACM",
+  "page": "57-72",
+  "issued": {
+   "date-parts": [
+    [
+     2001,
+     10,
+     21
+    ]
+   ]
+  },
+  "DOI": "10.1145/502034.502041"
+ },
+ {
+  "id": "yang2024",
+  "type": "article",
+  "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+  "author": [
+   {
+    "family": "Yang",
+    "given": "John"
+   },
+   {
+    "family": "Jimenez",
+    "given": "Carlos E."
+   },
+   {
+    "family": "Wettig",
+    "given": "Alexander"
+   },
+   {
+    "family": "Lieret",
+    "given": "Kilian"
+   },
+   {
+    "family": "Yao",
+    "given": "Shunyu"
+   },
+   {
+    "family": "Narasimhan",
+    "given": "Karthik"
+   },
+   {
+    "family": "Press",
+    "given": "Ofir"
+   }
+  ],
+  "publisher": "arXiv",
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "DOI": "10.48550/ARXIV.2405.15793",
+  "URL": "https://arxiv.org/abs/2405.15793",
+  "accessed": {
+   "date-parts": [
+    [
+     2026,
+     12,
+     22
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gloaguen2026",
+  "type": "article",
+  "title": "Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?",
+  "author": [
+   {
+    "family": "Gloaguen",
+    "given": "Thibaud"
+   },
+   {
+    "family": "Mündler-Sasahara",
+    "given": "Niels"
+   },
+   {
+    "family": "Müller",
+    "given": "Mark Niklas"
+   },
+   {
+    "family": "Raychev",
+    "given": "Veselin"
+   },
+   {
+    "family": "Vechev",
+    "given": "Martin"
+   }
+  ],
+  "publisher": "arXiv",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "DOI": "10.48550/ARXIV.2602.11988",
+  "URL": "https://arxiv.org/abs/2602.11988",
+  "accessed": {
+   "date-parts": [
+    [
+     2026,
+     12,
+     22
+    ]
+   ]
+  }
+ },
+ {
+  "id": "hooks2026",
+  "type": "webpage",
+  "title": "Hooks Reference, Claude Code Documentation",
+  "author": [
+   {
+    "literal": "Anthropic"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "URL": "https://code.claude.com/docs/en/hooks",
+  "accessed": {
+   "date-parts": [
+    [
+     2026,
+     12,
+     22
+    ]
+   ]
+  }
+ },
+ {
+  "id": "skills2026",
+  "type": "webpage",
+  "title": "Extend Claude with Skills, Claude Code Documentation",
+  "author": [
+   {
+    "literal": "Anthropic"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "URL": "https://code.claude.com/docs/en/skills",
+  "accessed": {
+   "date-parts": [
+    [
+     2026,
+     12,
+     22
+    ]
+   ]
+  }
+ },
+ {
+  "id": "coqui2026",
+  "type": "webpage",
+  "title": "COQUÍ: A Latin and Caribbean Groovebox Firmware for the FM-1",
+  "author": [
+   {
+    "literal": "saulofilho"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "URL": "https://github.com/saulofilho/coqui-fm1",
+  "accessed": {
+   "date-parts": [
+    [
+     2026,
+     12,
+     22
+    ]
+   ]
+  }
+ },
+ {
+  "id": "hub2026",
+  "type": "webpage",
+  "title": "The Firmware Hub: Catalog",
+  "author": [
+   {
+    "literal": "The Firmware Hub"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "URL": "https://thefirmwarehub.com",
+  "accessed": {
+   "date-parts": [
+    [
+     2026,
+     12,
+     22
+    ]
+   ]
+  }
+ }
+]

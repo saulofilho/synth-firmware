@@ -1,0 +1,5 @@
+/* This paper's own accents; the norm's layout stays in paper.css (copied by the build, do not edit). */
+:root { --accent: #24346b; }
+#fig-overview img, #fig-probes img { width: 100%; }
+#tab-parts, #tab-phases, #tab-trees, #tab-hook, #tab-rules, #tab-after { font-size: 8.4pt; }
+pre { font-size: 7.6pt; }
