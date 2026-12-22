@@ -1,11 +1,11 @@
-# Publishes the landing page (site/) to GitHub Pages:
-#   https://saulofilho.github.io/synth-firmware/
+# Publishes the landing page (site/) and the paper (docs/paper/) to GitHub Pages:
+#   https://saulofilho.github.io/synth-firmware/  and  .../synth-firmware/paper/
 # Turn it on once: repo Settings > Pages > Source: GitHub Actions.
 name: pages
 on:
   push:
     branches: [main]
-    paths: ["site/**", ".github/workflows/pages.yml"]
+    paths: ["site/**", "docs/paper/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,6 +22,11 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Put the paper beside the site
+        run: |
+          mkdir -p site/paper/fig
+          cp docs/paper/index.html docs/paper/*.css docs/paper/*.pdf site/paper/
+          cp docs/paper/fig/*.svg site/paper/fig/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
