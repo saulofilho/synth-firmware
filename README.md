@@ -4,6 +4,8 @@ A Claude Code **plugin** for building a firmware for the **M-VAVE FM-1**
 groovebox — the JieLi AC791N chip on the **Felucca → SLOOP → GR!MM** platform —
 from identity through a signed **FM-1 Firmware Hub** release.
 
+![The synth-firmware site: FM-1 in large pixel letters on lilac](.github/images/screenshot.webp)
+
 Modeled on **[COQUI](https://github.com/saulofilho/coqui-fm1)**, a Latin and
 Caribbean groovebox forked from GR!MM 2.0.2. COQUI is the worked reference the
 skill points to; this plugin packages the *method* so the next firmware reuses
